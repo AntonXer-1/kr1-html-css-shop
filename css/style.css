@@ -499,14 +499,3 @@ html {
 .faq__answer { margin-bottom: 0; }
 .table-scroll { max-width: 100%; overflow-x: auto; }
 .product-table--comparison { min-width: 600px; }
-
-@media (max-width: 700px) {
-    html { --header-height: 360px; }
-    .catalog-layout {
-        grid-template-columns: 1fr;
-        grid-template-areas: "filters" "products";
-    }
-    .products-grid {
-        grid-template-columns: 1fr;
-    }
-}

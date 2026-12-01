@@ -1,0 +1,138 @@
+/* Светлая палитра задана в style.css, здесь её вариант для тёмной темы. */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --color-bg: #171d26;
+    --color-text: #e9f0f9;
+    --color-muted: #b7c3d4;
+    --color-primary: #9ac9ff;
+    --color-primary-dark: #bedcff;
+    --color-white: #111b29;
+    --color-border: #64738a;
+    --color-surface: #202a39;
+    --color-surface-accent: #233750;
+    --color-success: #69d38e;
+    --color-success-bg: #1d382b;
+    --color-danger: #ff9aab;
+    --color-danger-bg: #402531;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .theme-transition :is(body, .site-header, .site-footer, .hero, .product-card,
+        .aside-info, .catalog-filters, .product-table__head, .order-dialog, .button, .back-top) {
+        transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+    }
+}
+
+.filters-form__input {
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
+.filters-form__group {
+    min-width: 0;
+}
+
+.filters-form__actions,
+.shop-actions,
+.cart-item__controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.shop-actions {
+    margin-top: var(--space-sm);
+}
+
+.shop-actions .button {
+    padding-inline: var(--space-sm);
+}
+
+.button[data-favorite][data-selected] {
+    color: var(--color-primary);
+    background-color: var(--color-surface-accent);
+}
+
+.button[data-favorite][data-selected]:hover {
+    color: var(--color-white);
+    background-color: var(--color-primary-dark);
+}
+
+.product-card[hidden],
+.shop-list[hidden] {
+    display: none;
+}
+
+.shop-list {
+    display: grid;
+    gap: var(--space-md);
+    padding: 0;
+    list-style: none;
+}
+
+.shop-list__item {
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.shop-list__item h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.cart-item__controls .button {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.shop-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.success-message--inline {
+    position: static;
+    max-width: none;
+    margin-top: var(--space-md);
+}
+
+[data-cart-total] {
+    font-weight: bold;
+}
+
+.filters-form {
+    gap: var(--space-sm);
+}
+
+.filters-form__prices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+}
+
+@media (min-width: 1024px) {
+    .filters-form__prices {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.back-top {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.back-top[hidden] {
+    display: none;
+}

@@ -6,14 +6,25 @@
         <meta name="description" content="Каталог учебного интернет-магазина. Контрольная работа №1.">
         <meta name="author" content="Чернышев Антон Дмитриевич, ЭФБО-02-25">
         <title>Каталог — Учебный интернет-магазин</title>
-        <link rel="stylesheet" href="css/style.css?v=20261014-final">
-        <script src="js/header.js?v=20261014-final" defer></script>
+        <link rel="stylesheet" href="css/style.css?v=kr4">
+        <link rel="stylesheet" href="css/responsive.css?v=kr4">
+        <link rel="stylesheet" href="css/shop.css?v=kr4">
+        <script src="js/theme.js?v=kr4"></script>
+        <script src="js/header.js?v=kr4" defer></script>
+        <script src="js/data.js?v=kr4" defer></script>
+        <script src="js/shop.js?v=kr4" defer></script>
     </head>
     <body>
         <header class="site-header">
             <div class="site-header__inner">
-                <a class="site-header__logo" href="index.html">ShopProject</a>
-                <nav class="site-nav" aria-label="Основная навигация">
+                <div class="site-header__toolbar">
+                    <a class="site-header__logo" href="index.html">ShopProject</a>
+                    <div class="site-header__controls">
+                        <button class="button theme-toggle" type="button" hidden>Тёмная тема</button>
+                        <button class="button site-nav-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Меню</button>
+                    </div>
+                </div>
+                <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
                     <ul class="site-nav__list">
                         <li class="site-nav__item">
                             <a class="site-nav__link" href="index.html">Главная</a>
@@ -30,6 +41,8 @@
                         <li class="site-nav__item">
                             <a class="site-nav__link" href="contacts.html">Контакты</a>
                         </li>
+                        <li class="site-nav__item"><a class="site-nav__link" href="favorites.html">Избранное</a></li>
+                        <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина<span data-cart-count hidden></span></a></li>
                         <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
                         <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
                         <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Контакты внизу</a></li>
@@ -48,26 +61,43 @@
                 <aside class="catalog-filters" aria-labelledby="filters-title">
                     <h2 class="catalog-filters__title" id="filters-title">Фильтры</h2>
                     <form class="filters-form" action="#" method="get">
-                        <fieldset class="filters-form__group">
-                            <legend class="filters-form__legend">Категория</legend>
-                            <label class="filters-form__label"><input type="checkbox" name="category" value="all"> Все товары</label>
-                            <label class="filters-form__label"><input type="checkbox" name="category" value="popular"> Популярные</label>
-                            <label class="filters-form__label"><input type="checkbox" name="category" value="new"> Новинки</label>
-                        </fieldset>
+                        <div>
+                            <label class="filters-form__label" for="catalog-search">Поиск по названию</label>
+                            <input class="filters-form__input" id="catalog-search" type="search" name="search" disabled>
+                        </div>
+                        <div>
+                            <label class="filters-form__label" for="catalog-category">Категория</label>
+                            <select class="filters-form__input" id="catalog-category" name="category" disabled>
+                                <option value="all">Все товары</option>
+                                <option value="popular">Популярные</option>
+                                <option value="new">Новинки</option>
+                            </select>
+                        </div>
                         <fieldset class="filters-form__group">
                             <legend class="filters-form__legend">Цена</legend>
-                            <label class="filters-form__label" for="price-from">Цена от</label>
-                            <input class="filters-form__input" id="price-from" type="number" name="price_from" min="0" placeholder="0">
-                            <label class="filters-form__label" for="price-to">Цена до</label>
-                            <input class="filters-form__input" id="price-to" type="number" name="price_to" min="0" placeholder="5000">
+                            <div class="filters-form__prices">
+                                <div>
+                                    <label class="filters-form__label" for="price-from">Цена от</label>
+                                    <input class="filters-form__input" id="price-from" type="number" name="price_from" min="0" placeholder="0" disabled>
+                                </div>
+                                <div>
+                                    <label class="filters-form__label" for="price-to">Цена до</label>
+                                    <input class="filters-form__input" id="price-to" type="number" name="price_to" min="0" placeholder="5000" disabled>
+                                </div>
+                            </div>
                         </fieldset>
-                        <button class="button button--primary" type="submit" disabled>Применить</button>
+                        <div class="filters-form__actions">
+                            <button class="button button--primary" type="submit" disabled>Применить</button>
+                            <button class="button button--secondary" type="button" name="clear_filters" disabled>Сбросить</button>
+                        </div>
                     </form>
-                    <p class="catalog-filters__note">Учебный макет: фильтры пока не изменяют список товаров.</p>
+                    <noscript><p>Для фильтрации включите JavaScript.</p></noscript>
                 </aside>
                 <section class="catalog-products" aria-label="Товары каталога">
+                    <p data-filter-result role="status">Найдено товаров: 6</p>
+                    <p data-filter-empty hidden>По этим условиям ничего нет. Измените запрос или сбросьте фильтры.</p>
                 <div class="products-grid">
-                    <article class="product-card product-card--featured">
+                    <article class="product-card product-card--featured" data-product-id="quiet">
                         <span class="product-card__badge">Популярный</span>
                         <h3 class="product-card__title">Клавиатура Quiet</h3>
                         <p class="product-card__description">Компактная проводная клавиатура.</p>
@@ -77,7 +107,7 @@
                             <a class="button button--primary" href="order.html">Заявка</a>
                         </div>
                     </article>
-                    <article class="product-card">
+                    <article class="product-card" data-product-id="motion">
                         <h3 class="product-card__title">Мышь Motion</h3>
                         <p class="product-card__description">Беспроводная мышь для повседневной работы.</p>
                         <p class="product-card__price">2 490 ₽</p>
@@ -86,7 +116,7 @@
                             <a class="button button--primary" href="order.html">Заявка</a>
                         </div>
                     </article>
-                    <article class="product-card">
+                    <article class="product-card" data-product-id="focus">
                         <h3 class="product-card__title">Наушники Focus</h3>
                         <p class="product-card__description">Наушники с микрофоном для звонков.</p>
                         <p class="product-card__price">6 990 ₽</p>
@@ -95,7 +125,7 @@
                             <a class="button button--primary" href="order.html">Заявка</a>
                         </div>
                     </article>
-                    <article class="product-card">
+                    <article class="product-card" data-product-id="view">
                         <h3 class="product-card__title">Веб-камера View</h3>
                         <p class="product-card__description">Камера для видеозвонков и онлайн-занятий.</p>
                         <p class="product-card__price">2 990 ₽</p>
@@ -104,7 +134,7 @@
                             <a class="button button--primary" href="order.html">Заявка</a>
                         </div>
                     </article>
-                    <article class="product-card">
+                    <article class="product-card" data-product-id="hub">
                         <h3 class="product-card__title">USB-концентратор Hub</h3>
                         <p class="product-card__description">Дополнительные USB-порты для периферии.</p>
                         <p class="product-card__price">1 790 ₽</p>
@@ -113,10 +143,10 @@
                             <a class="button button--primary" href="order.html">Заявка</a>
                         </div>
                     </article>
-                    <article class="product-card">
+                    <article class="product-card" data-product-id="desk">
                         <h3 class="product-card__title">Коврик Desk</h3>
                         <p class="product-card__description">Тканевый коврик для рабочего стола.</p>
-                        <p class="product-card__price">990 ₽</p>
+                        <p class="product-card__price">990 ₽ <small>· скидка 10%</small></p>
                         <div class="product-card__actions">
                             <a class="product-card__link" href="#mat-details">Подробнее</a>
                             <a class="button button--primary" href="order.html">Заявка</a>
@@ -186,16 +216,16 @@
                     </table>
                 </div>
             </section>
-            <aside class="aside-info">
-                <p>Цены и характеристики демонстрационные.</p>
-                <button class="button button--secondary" type="button" disabled>Покупка пока недоступна</button>
-            </aside>
+
         </main>
         <footer class="site-footer" id="contacts">
-            <p>© 2026 Учебный интернет-магазин.</p>
-            <p>Чернышев Антон Дмитриевич · ЭФБО-02-25</p>
-            <a href="contacts.html">Контакты проекта</a>
+            <div class="site-footer__inner">
+                <p><strong>ShopProject</strong> · Учебный магазин электроники</p>
+                <p>© 2026 · Чернышев Антон Дмитриевич · ЭФБО-02-25</p>
+                <a href="contacts.html">Контакты проекта</a>
+            </div>
         </footer>
-        <a class="back-top" href="#top">Наверх ↑</a>
+        <a class="back-top" href="#top" aria-label="Наверх">↑</a>
+        <p class="shop-status" role="status" data-shop-status></p>
     </body>
 </html>

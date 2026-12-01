@@ -6,14 +6,25 @@
         <meta name="description" content="Товар учебного интернет-магазина. Контрольная работа №1.">
         <meta name="author" content="Чернышев Антон Дмитриевич, ЭФБО-02-25">
         <title>Товар — Учебный интернет-магазин</title>
-        <link rel="stylesheet" href="css/style.css?v=20261014-final">
-        <script src="js/header.js?v=20261014-final" defer></script>
+        <link rel="stylesheet" href="css/style.css?v=kr4">
+        <link rel="stylesheet" href="css/responsive.css?v=kr4">
+        <link rel="stylesheet" href="css/shop.css?v=kr4">
+        <script src="js/theme.js?v=kr4"></script>
+        <script src="js/header.js?v=kr4" defer></script>
+        <script src="js/data.js?v=kr4" defer></script>
+        <script src="js/shop.js?v=kr4" defer></script>
     </head>
     <body>
         <header class="site-header">
             <div class="site-header__inner">
-                <a class="site-header__logo" href="index.html">ShopProject</a>
-                <nav class="site-nav" aria-label="Основная навигация">
+                <div class="site-header__toolbar">
+                    <a class="site-header__logo" href="index.html">ShopProject</a>
+                    <div class="site-header__controls">
+                        <button class="button theme-toggle" type="button" hidden>Тёмная тема</button>
+                        <button class="button site-nav-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Меню</button>
+                    </div>
+                </div>
+                <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
                     <ul class="site-nav__list">
                         <li class="site-nav__item">
                             <a class="site-nav__link" href="index.html">Главная</a>
@@ -30,6 +41,8 @@
                         <li class="site-nav__item">
                             <a class="site-nav__link" href="contacts.html">Контакты</a>
                         </li>
+                        <li class="site-nav__item"><a class="site-nav__link" href="favorites.html">Избранное</a></li>
+                        <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина<span data-cart-count hidden></span></a></li>
                         <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
                         <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
                         <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Контакты внизу</a></li>
@@ -45,7 +58,8 @@
             <section class="section product-details">
                 <h1>Клавиатура Quiet</h1>
                 <figure class="product-details__figure">
-                    <img class="product-details__image" src="images/keyboard.svg" width="640" height="220"
+                    <img class="product-details__image" src="images/keyboard.svg" srcset="images/keyboard-384.webp 384w, images/keyboard-640.webp 640w, images/keyboard-1280.webp 1280w"
+                         sizes="(min-width: 688px) 640px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" width="640" height="220"
                          alt="Схематичное изображение клавиатуры Quiet">
                     <figcaption class="product-details__caption">Учебная иллюстрация, не фотография реального товара.</figcaption>
                 </figure>
@@ -63,6 +77,7 @@
                 <p>Это вымышленная учебная модель. Цена и характеристики демонстрационные.</p>
                 <a class="button button--primary" href="order.html">Оставить заявку</a>
                 <a href="#specifications">Характеристики</a>
+                <div data-product-actions></div>
             </section>
             <section class="section" id="specifications">
                 <h2 class="section__title">Характеристики товара</h2>
@@ -96,10 +111,13 @@
             </section>
         </main>
         <footer class="site-footer" id="contacts">
-            <p>© 2026 Учебный интернет-магазин.</p>
-            <p>Чернышев Антон Дмитриевич · ЭФБО-02-25</p>
-            <a href="contacts.html">Контакты проекта</a>
+            <div class="site-footer__inner">
+                <p><strong>ShopProject</strong> · Учебный магазин электроники</p>
+                <p>© 2026 · Чернышев Антон Дмитриевич · ЭФБО-02-25</p>
+                <a href="contacts.html">Контакты проекта</a>
+            </div>
         </footer>
-        <a class="back-top" href="#top">Наверх ↑</a>
+        <a class="back-top" href="#top" aria-label="Наверх">↑</a>
+        <p class="shop-status" role="status" data-shop-status></p>
     </body>
 </html>

@@ -1,0 +1,217 @@
+/* Практика №12. Базовые правила рассчитаны на телефон. */
+html {
+    --header-height: 64px;
+}
+
+.site-header {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__toolbar {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.site-header__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.site-header__controls .button {
+    min-height: 44px;
+    padding-inline: var(--space-sm);
+}
+
+.site-nav__list {
+    margin-top: var(--space-xs);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+    align-items: stretch;
+}
+
+.site-nav__item {
+    margin: 0;
+}
+
+.site-nav__link {
+    display: block;
+    padding-inline: var(--space-sm);
+}
+
+.site-header[data-menu-ready] .site-nav {
+    display: none;
+}
+
+.site-header[data-menu-open] .site-nav {
+    display: block;
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.site-main,
+.site-footer {
+    padding: var(--space-md);
+}
+
+.site-main {
+    padding-bottom: var(--space-xl);
+}
+
+.site-footer {
+    padding-bottom: 72px;
+    border-top: 1px solid var(--color-border);
+}
+
+.site-footer__inner {
+    max-width: var(--container-width);
+    margin-inline: auto;
+}
+
+.site-footer__inner p:first-child {
+    margin-top: 0;
+}
+
+.hero {
+    padding: var(--space-lg) var(--space-md);
+}
+
+.hero__title {
+    margin-block: 0 var(--space-sm);
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+    line-height: 1.15;
+}
+
+.products-grid,
+.catalog-layout {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.catalog-layout {
+    grid-template-areas: "filters" "products";
+}
+
+.catalog-filters {
+    min-width: 0;
+    align-self: start;
+}
+
+.product-card__actions {
+    gap: var(--space-sm);
+}
+
+.product-details__figure {
+    max-width: 640px;
+}
+
+.product-details__image {
+    width: 100%;
+}
+
+.order-dialog {
+    max-height: calc(100dvh - 24px);
+    padding: var(--space-md);
+    overflow: auto;
+}
+
+.order-form__input,
+.order-form__select,
+.order-form__textarea,
+.filters-form__input {
+    max-width: 100%;
+    min-width: 0;
+    font-size: 16px;
+}
+
+.order-form__input[type="date"] {
+    min-height: 42px;
+}
+
+.order-form__actions {
+    flex-wrap: wrap;
+    justify-content: stretch;
+}
+
+.order-form__actions .button {
+    flex: 1;
+}
+
+.product-table__cell {
+    overflow-wrap: anywhere;
+}
+
+.back-top {
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+body:has(.order-form:focus-within) .back-top {
+    visibility: hidden;
+}
+
+.success-message {
+    right: var(--space-md);
+    bottom: 60px;
+}
+
+@media (min-width: 640px) {
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-main,
+    .site-footer,
+    .order-dialog {
+        padding: var(--space-lg);
+    }
+
+    .site-footer {
+        padding-bottom: 72px;
+    }
+
+    .hero {
+        padding: var(--space-xl) var(--space-lg);
+    }
+
+    .order-form__actions {
+        justify-content: flex-end;
+    }
+
+    .order-form__actions .button {
+        flex: initial;
+    }
+}
+
+@media (min-width: 920px) {
+    .site-header__controls .site-nav-toggle {
+        display: none;
+    }
+
+    .site-header[data-menu-ready] .site-nav {
+        display: block;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .site-nav__list {
+        display: flex;
+        column-gap: var(--space-sm);
+    }
+}
+
+@media (min-width: 1024px) {
+    .catalog-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        grid-template-areas: "filters products";
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
