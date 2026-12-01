@@ -6,16 +6,27 @@
         <meta name="description" content="Главная учебного интернет-магазина. Контрольная работа №1.">
         <meta name="author" content="Чернышев Антон Дмитриевич, ЭФБО-02-25">
         <title>Главная — Учебный интернет-магазин</title>
-        <link rel="stylesheet" href="css/style.css?v=20261014-final">
-        <script src="js/header.js?v=20261014-final" defer></script>
+        <link rel="stylesheet" href="css/style.css?v=kr4">
+        <link rel="stylesheet" href="css/responsive.css?v=kr4">
+        <link rel="stylesheet" href="css/shop.css?v=kr4">
+        <script src="js/theme.js?v=kr4"></script>
+        <script src="js/header.js?v=kr4" defer></script>
+        <script src="js/data.js?v=kr4" defer></script>
+        <script src="js/shop.js?v=kr4" defer></script>
         <script src="js/main.js" defer>
         </script>
     </head>
     <body>
         <header class="site-header">
             <div class="site-header__inner">
-                <a class="site-header__logo" href="index.html">ShopProject</a>
-                <nav class="site-nav" aria-label="Основная навигация">
+                <div class="site-header__toolbar">
+                    <a class="site-header__logo" href="index.html">ShopProject</a>
+                    <div class="site-header__controls">
+                        <button class="button theme-toggle" type="button" hidden>Тёмная тема</button>
+                        <button class="button site-nav-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Меню</button>
+                    </div>
+                </div>
+                <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
                     <ul class="site-nav__list">
                         <li class="site-nav__item">
                             <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
@@ -32,6 +43,8 @@
                         <li class="site-nav__item">
                             <a class="site-nav__link" href="contacts.html">Контакты</a>
                         </li>
+                        <li class="site-nav__item"><a class="site-nav__link" href="favorites.html">Избранное</a></li>
+                        <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина<span data-cart-count hidden></span></a></li>
                         <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
                         <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
                         <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Контакты внизу</a></li>
@@ -56,7 +69,7 @@
             <section class="section" id="popular">
                 <h2 class="section__title">Популярные товары</h2>
                 <div class="products-grid">
-                    <article class="product-card product-card--featured">
+                    <article class="product-card product-card--featured" data-product-id="quiet">
                         <span class="product-card__badge">Популярный</span>
                         <h3 class="product-card__title">Клавиатура Quiet</h3>
                         <p class="product-card__description">Компактная проводная клавиатура.</p>
@@ -66,7 +79,7 @@
                             <button class="button button--primary product-card__button" type="button" data-product="Клавиатура Quiet">Заказать</button>
                         </div>
                     </article>
-                    <article class="product-card">
+                    <article class="product-card" data-product-id="motion">
                         <h3 class="product-card__title">Мышь Motion</h3>
                         <p class="product-card__description">Беспроводная мышь для повседневной работы.</p>
                         <p class="product-card__price">2 490 ₽</p>
@@ -75,7 +88,7 @@
                             <button class="button button--primary product-card__button" type="button" data-product="Мышь Motion">Заказать</button>
                         </div>
                     </article>
-                    <article class="product-card">
+                    <article class="product-card" data-product-id="focus">
                         <h3 class="product-card__title">Наушники Focus</h3>
                         <p class="product-card__description">Наушники с микрофоном для звонков.</p>
                         <p class="product-card__price">6 990 ₽</p>
@@ -111,11 +124,13 @@
             </aside>
         </main>
         <footer class="site-footer" id="contacts">
-            <p>© 2026 Учебный интернет-магазин.</p>
-            <p>Чернышев Антон Дмитриевич · ЭФБО-02-25</p>
-            <a href="contacts.html">Контакты проекта</a>
+            <div class="site-footer__inner">
+                <p><strong>ShopProject</strong> · Учебный магазин электроники</p>
+                <p>© 2026 · Чернышев Антон Дмитриевич · ЭФБО-02-25</p>
+                <a href="contacts.html">Контакты проекта</a>
+            </div>
         </footer>
-        <a class="back-top" href="#top">Наверх ↑</a>
+        <a class="back-top" href="#top" aria-label="Наверх">↑</a>
         <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
             <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
             <form class="order-form" id="order-form" action="#" method="post" novalidate>
@@ -165,5 +180,6 @@
             </form>
         </dialog>
         <p class="success-message" id="success-message" role="status" hidden>Поля проверены. Это демонстрация: заявка не отправлена.</p>
+        <p class="shop-status" role="status" data-shop-status></p>
     </body>
 </html>

@@ -43,12 +43,13 @@ test('cards use column Flex and align action rows despite unequal descriptions',
     }
 }));
 
-test('filters are accessible and honestly identified as a non-functional mockup', () => catalog(1280, async page => {
-    await page.getByLabel('Популярные', { exact: true }).check();
-    await page.getByLabel('Цена от').fill('1000');
-    assert.equal(await page.getByLabel('Цена от').inputValue(), '1000');
-    assert.equal(await page.getByRole('button', { name: 'Применить' }).isDisabled(), true);
-    assert.match(await page.locator('.catalog-filters').innerText(), /не изменяют список товаров/);
+test('catalog combines category with price and resets both filters', () => catalog(1280, async page => {
+    await page.getByLabel('Категория').selectOption('popular');
+    await page.getByLabel('Цена до').fill('3000');
+    assert.equal(await page.locator('.product-card:visible').count(), 1);
+    assert.equal(await page.locator('.product-card:visible h3').innerText(), 'Мышь Motion');
+    await page.getByRole('button', { name: 'Сбросить' }).click();
+    await page.waitForFunction(() => document.querySelectorAll('.product-card:not([hidden])').length === 6);
 }));
 
 test('narrow catalog stacks named areas without horizontal overflow', () => catalog(375, async page => {
