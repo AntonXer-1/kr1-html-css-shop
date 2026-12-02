@@ -49,7 +49,7 @@ test('catalog combines category with price and resets both filters', () => catal
     assert.equal(await page.locator('.product-card:visible').count(), 1);
     assert.equal(await page.locator('.product-card:visible h3').innerText(), 'Мышь Motion');
     await page.getByRole('button', { name: 'Сбросить' }).click();
-    await page.waitForFunction(() => document.querySelectorAll('.product-card:not([hidden])').length === 6);
+    await page.waitForFunction(() => document.querySelectorAll('.product-card:not([hidden])').length === 9);
 }));
 
 test('narrow catalog stacks named areas without horizontal overflow', () => catalog(375, async page => {

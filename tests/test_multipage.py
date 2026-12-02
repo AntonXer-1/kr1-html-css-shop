@@ -78,7 +78,7 @@ class MultipageTests(unittest.TestCase):
         self.assertTrue((PROJECT_ROOT / "catalog.html").is_file())
         detail_links = [a["href"] for tag, a in read_page("catalog.html")
                         if tag == "a" and "product-card__link" in a.get("class", "").split()]
-        ids = ("quiet", "motion", "focus", "view", "hub", "desk")
+        ids = ("quiet", "motion", "focus", "view", "hub", "desk", "rise", "link", "voice")
         self.assertEqual(detail_links, ["product.html?id=" + product for product in ids])
 
 
