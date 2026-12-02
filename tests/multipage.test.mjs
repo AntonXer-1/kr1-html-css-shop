@@ -4,7 +4,7 @@ import { test, after } from 'node:test';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ headless: true });
 after(() => browser.close());
-const pages = ['index.html', 'catalog.html', 'order.html', 'contacts.html', 'favorites.html', 'cart.html', 'account.html'];
+const pages = ['index.html', 'catalog.html', 'order.html', 'favorites.html', 'cart.html', 'account.html'];
 async function open(name, check, width = 1280) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     try {

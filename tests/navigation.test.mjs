@@ -4,7 +4,7 @@ import { test, after } from 'node:test';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ headless: true });
 after(() => browser.close());
-const pages = ['index.html', 'catalog.html', 'product.html', 'order.html', 'contacts.html', 'favorites.html', 'cart.html', 'account.html'];
+const pages = ['index.html', 'catalog.html', 'product.html', 'order.html', 'favorites.html', 'cart.html', 'account.html'];
 
 async function withPage(file, check) {
     const page = await browser.newPage();
@@ -28,7 +28,7 @@ test('every internal page offers a breadcrumb link to its parent', async () => {
 });
 
 test('all headers link once to each top-level page', async () => {
-    const expected = pages.filter(file => file !== 'product.html');
+    const expected = ['index.html', 'catalog.html', 'order.html', '#contacts', 'favorites.html', 'cart.html', 'account.html'];
     for (const file of pages) {
         await withPage(file, async page => {
             const links = await page.locator('.site-header a').evaluateAll(items => items.map(a => a.getAttribute('href')));
@@ -36,6 +36,18 @@ test('all headers link once to each top-level page', async () => {
         });
     }
 });
+
+test('contact link opens the footer of the current page on mobile', () => withPage('catalog.html', async page => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    const toggle = page.getByRole('button', { name: 'Меню' });
+    await toggle.click();
+    await page.getByRole('navigation', { name: 'Основная навигация' }).getByRole('link', { name: 'Контакты' }).click();
+    assert.ok(page.url().endsWith('catalog.html#contacts'));
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    const footer = page.locator('#contacts');
+    assert.equal(await footer.getByRole('link', { name: 'Telegram @AntonXer' }).getAttribute('href'), 'https://t.me/AntonXer');
+    assert.equal(await footer.getByRole('link', { name: 'antonmister6@gmail.com' }).getAttribute('href'), 'mailto:antonmister6@gmail.com');
+}));
 
 test('cross-page link reaches and highlights the catalog comparison', () => withPage('index.html', async page => {
     await page.locator('.aside-info a[href="catalog.html#comparison"]').click();
