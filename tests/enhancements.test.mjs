@@ -14,9 +14,9 @@ async function open(file, check, width = 1280, javaScriptEnabled = true) {
     } finally { await page.close(); }
 }
 
-test('six catalog products each link to a matching description', () => open('catalog.html', async page => {
-    assert.equal(await page.locator('.product-card').count(), 6);
-    for (let i = 0; i < 6; i++) {
+test('nine catalog products each link to a matching description', () => open('catalog.html', async page => {
+    assert.equal(await page.locator('.product-card').count(), 9);
+    for (let i = 0; i < 9; i++) {
         const card = page.locator('.product-card').nth(i);
         const title = await card.locator('.product-card__title').innerText();
         const product = await card.getAttribute('data-product-id');

@@ -6,6 +6,9 @@ const products = [
     { id: 'view', name: 'Веб-камера View', price: 2990, discount: 0, inStock: true, popular: false, isNew: true, href: 'product.html?id=view' },
     { id: 'hub', name: 'USB-концентратор Hub', price: 1790, discount: 0, inStock: true, popular: false, isNew: true, href: 'product.html?id=hub' },
     { id: 'desk', name: 'Коврик Desk', price: 1100, discount: 10, inStock: true, popular: false, isNew: true, href: 'product.html?id=desk' },
+    { id: 'rise', name: 'Подставка для ноутбука Rise', price: 2290, discount: 0, inStock: true, popular: false, isNew: true, href: 'product.html?id=rise' },
+    { id: 'link', name: 'Кабель USB-C Link', price: 790, discount: 0, inStock: true, popular: false, isNew: true, href: 'product.html?id=link' },
+    { id: 'voice', name: 'Микрофон Voice', price: 3490, discount: 0, inStock: true, popular: false, isNew: true, href: 'product.html?id=voice' },
 ];
 
 const priceFormatter = new Intl.NumberFormat('ru-RU', {
