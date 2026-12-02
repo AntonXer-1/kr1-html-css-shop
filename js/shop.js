@@ -10,20 +10,26 @@
     const cards = [...document.querySelectorAll('.product-card[data-product-id]')];
 
     function readStorage(key, initial) {
-        if (Object.hasOwn(fallback, key)) return fallback[key];
+        const login = shopAccount.activeLogin();
+        const fallbackKey = login ? key + ':' + login : key;
+        if (Object.hasOwn(fallback, fallbackKey)) return fallback[fallbackKey];
         try {
-            return JSON.parse(localStorage.getItem(key)) ?? initial;
+            const saved = login ? shopAccount.getList(login, key) : JSON.parse(localStorage.getItem(key));
+            return saved ?? initial;
         } catch {
             return initial;
         }
     }
 
     function saveStorage(key, value) {
+        const login = shopAccount.activeLogin();
+        const fallbackKey = login ? key + ':' + login : key;
         try {
-            localStorage.setItem(key, JSON.stringify(value));
-            delete fallback[key];
+            if (login) shopAccount.setList(login, key, value);
+            else localStorage.setItem(key, JSON.stringify(value));
+            delete fallback[fallbackKey];
         } catch {
-            fallback[key] = value;
+            fallback[fallbackKey] = value;
             return false;
         }
         return true;
@@ -185,16 +191,36 @@
         const product = products.find(item => item.id === card.dataset.productId);
         if (product) addProductActions(card, product);
     }
-    const detailActions = document.querySelector('[data-product-actions]');
-    if (detailActions) addProductActions(detailActions, products[0]);
-    updateFavoriteButtons();
-    renderFavorites();
-    renderCart();
-    window.addEventListener('storage', (event) => {
-        if (event.key && event.key !== favoritesKey && event.key !== cartKey) return;
+    const detail = document.querySelector('.product-details[data-product-id]:not([hidden])');
+    if (detail) {
+        const product = products.find(item => item.id === detail.dataset.productId);
+        if (product) addProductActions(detail.querySelector('[data-product-actions]'), product);
+    }
+    const select = document.querySelector('select#selected-product');
+    const orderId = new URLSearchParams(location.search).get('id');
+    const orderProduct = products.find(item => item.id === orderId);
+    if (select && orderProduct) select.value = orderProduct.name;
+
+    function renderShop() {
+        const login = shopAccount.activeLogin();
+        const accountHint = document.querySelector('[data-shop-account-hint]');
+        if (accountHint) {
+            accountHint.textContent = login ? 'Аккаунт: ' + login : 'Режим гостя.';
+        }
         updateFavoriteButtons();
         renderFavorites();
         renderCart();
+    }
+
+    renderShop();
+    window.addEventListener('shop-account-change', renderShop);
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) renderShop();
+    });
+    window.addEventListener('storage', (event) => {
+        if (event.key && event.key !== favoritesKey && event.key !== cartKey &&
+            !event.key.startsWith('shopproject-profile:')) return;
+        renderShop();
     });
 
     const filters = document.querySelector('.filters-form');

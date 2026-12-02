@@ -19,8 +19,13 @@ test('six catalog products each link to a matching description', () => open('cat
     for (let i = 0; i < 6; i++) {
         const card = page.locator('.product-card').nth(i);
         const title = await card.locator('.product-card__title').innerText();
+        const product = await card.getAttribute('data-product-id');
         await card.getByRole('link', { name: 'Подробнее' }).click();
-        assert.equal(await page.getByRole('heading', { name: title, exact: true, level: i === 0 ? 1 : 2 }).isVisible(), true);
+        assert.equal(await page.getByRole('heading', { name: title, exact: true, level: 1 }).isVisible(), true);
+        assert.ok(page.url().endsWith('product.html?id=' + product));
+        assert.ok(await page.locator('#specifications tbody tr').count() >= 3);
+        await page.locator('.product-details').getByRole('link', { name: 'Оставить заявку' }).click();
+        assert.equal(await page.locator('#selected-product').inputValue(), title);
         await page.goto(new URL('../catalog.html', import.meta.url).href);
     }
 }));

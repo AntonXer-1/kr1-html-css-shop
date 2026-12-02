@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Вход и регистрация в магазине ShopProject.">
+        <meta name="author" content="Чернышев Антон Дмитриевич, ЭФБО-02-25">
+        <title>Аккаунт — ShopProject</title>
+        <link rel="stylesheet" href="css/style.css?v=kr4">
+        <link rel="stylesheet" href="css/responsive.css?v=kr4">
+        <link rel="stylesheet" href="css/shop.css?v=kr4-profile">
+        <script src="js/theme.js?v=kr4"></script>
+        <script src="js/header.js?v=kr4" defer></script>
+        <script src="js/data.js?v=kr4" defer></script>
+        <script src="js/account.js?v=kr4-profile" defer></script>
+        <script src="js/shop.js?v=kr4-profile" defer></script>
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="site-header__inner">
+                <div class="site-header__toolbar">
+                    <a class="site-header__logo" href="index.html" aria-label="ShopProject — главная">ShopProject</a>
+                    <div class="site-header__controls">
+                        <button class="button theme-toggle" type="button" hidden>Тёмная тема</button>
+                        <button class="button site-nav-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Меню</button>
+                    </div>
+                </div>
+                <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
+                    <ul class="site-nav__list">
+                        <li class="site-nav__item">
+                            <a class="site-nav__link" href="catalog.html">Каталог</a>
+                        </li>
+                        <li class="site-nav__item">
+                            <a class="site-nav__link" href="order.html">Заявка</a>
+                        </li>
+                        <li class="site-nav__item">
+                            <a class="site-nav__link" href="contacts.html">Контакты</a>
+                        </li>
+                        <li class="site-nav__item"><a class="site-nav__link" href="favorites.html">Избранное</a></li>
+                        <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина<span data-cart-count hidden></span></a></li>
+                        <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="account.html" aria-current="page">Аккаунт</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <main class="site-main" id="top">
+            <nav class="breadcrumbs" aria-label="Хлебные крошки">
+                <a class="breadcrumbs__link" href="index.html">Главная</a>
+                <span class="breadcrumbs__current" aria-current="page">Аккаунт</span>
+            </nav>
+            <section class="section order-section">
+                <h1>Аккаунт</h1>
+                <p>Профили, избранное и корзина хранятся в этом браузере. Для регистрации придумайте отдельный пароль.</p>
+                <div data-account-forms hidden>
+                    <form class="account-form" method="post" data-account-form="login">
+                        <h2>Вход</h2>
+                        <div class="order-form__field">
+                            <label class="order-form__label" for="login-name">Логин</label>
+                            <input class="order-form__input" id="login-name" name="username" autocomplete="username" maxlength="32" required>
+                        </div>
+                        <div class="order-form__field">
+                            <label class="order-form__label" for="login-password">Пароль</label>
+                            <input class="order-form__input" id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+                        </div>
+                        <button class="button button--primary" type="submit">Войти</button>
+                    </form>
+                    <form class="account-form" method="post" data-account-form="register">
+                        <h2>Новый аккаунт</h2>
+                        <p id="register-help">Логин от 3 до 32 символов. Подойдут буквы, цифры, точка, дефис и подчёркивание. Пароль от 8 символов.</p>
+                        <div class="order-form__field">
+                            <label class="order-form__label" for="register-name">Логин для регистрации</label>
+                            <input class="order-form__input" id="register-name" name="username" autocomplete="username" minlength="3" maxlength="32" aria-describedby="register-help" required>
+                        </div>
+                        <div class="order-form__field">
+                            <label class="order-form__label" for="register-password">Новый пароль</label>
+                            <input class="order-form__input" id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+                        </div>
+                        <button class="button button--primary" type="submit">Создать аккаунт</button>
+                    </form>
+                </div>
+                <div class="account-form" data-account-profile hidden>
+                    <h2 tabindex="-1" data-account-name></h2>
+                    <p><a href="favorites.html">Моё избранное</a> · <a href="cart.html">Моя корзина</a></p>
+                    <button class="button button--secondary" type="button" data-account-logout>Выйти</button>
+                </div>
+                <p role="status" data-account-message></p>
+                <noscript><p>Для входа и регистрации включите JavaScript.</p></noscript>
+            </section>
+        </main>
+        <footer class="site-footer" id="contacts">
+            <div class="site-footer__inner">
+                <p><strong>ShopProject</strong> · Электроника и аксессуары</p>
+                <p>© 2026 · Чернышев Антон Дмитриевич · ЭФБО-02-25</p>
+                <a href="contacts.html">Контакты проекта</a>
+            </div>
+        </footer>
+        <a class="back-top" href="#top" aria-label="Наверх">↑</a>
+    </body>
+</html>

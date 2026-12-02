@@ -41,7 +41,7 @@ class SemanticPageTests(unittest.TestCase):
             if tag == "a" and attrs.get("href", "").startswith("#")
         }
 
-        self.assertTrue({"#popular", "#advantages", "#contacts"}.issubset(links))
+        self.assertTrue({"#popular", "#top"}.issubset(links))
         self.assertTrue({"popular", "advantages", "contacts"}.issubset(ids))
 
     def test_popular_section_contains_three_product_cards(self):

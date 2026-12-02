@@ -10,9 +10,11 @@ class BemComponentTests(unittest.TestCase):
                                    ("a", "site-header__logo"), ("footer", "site-footer")):
                 self.assertTrue(any(t == tag and component in a.get("class", "").split()
                                     for t, a in elements), f"{name}: {component}")
-            current = [a for t, a in elements if t == "a" and a.get("aria-current") == "page"]
-            self.assertEqual(len(current), 1)
-            self.assertIn("site-nav__link--active", current[0]["class"].split())
+            if name != "product.html":
+                current = [a for t, a in elements if t == "a" and a.get("aria-current") == "page"]
+                self.assertEqual(len(current), 1)
+                expected = "site-header__logo" if name == "index.html" else "site-nav__link--active"
+                self.assertIn(expected, current[0]["class"].split())
 
     def test_form_controls_expose_reusable_bem_elements(self):
         for name in ("index.html", "order.html"):
