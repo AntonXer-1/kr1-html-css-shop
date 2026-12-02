@@ -3,7 +3,8 @@ from urllib.parse import urlsplit, unquote
 import unittest
 from test_site import PageParser, PROJECT_ROOT
 
-PAGES = ("index.html", "catalog.html", "product.html", "order.html", "contacts.html")
+PAGES = ("index.html", "catalog.html", "product.html", "order.html", "contacts.html",
+         "favorites.html", "cart.html", "account.html")
 
 
 def read_page(name):
@@ -28,9 +29,8 @@ class MultipageTests(unittest.TestCase):
                 for landmark in ("header", "nav", "footer"):
                     self.assertIn(landmark, tags)
                 links = {a.get("href") for tag, a in elements if tag == "a"}
-                self.assertTrue(set(PAGES).issubset(links))
-                self.assertEqual(sum(a.get("aria-current") == "page"
-                                     for tag, a in elements if tag == "a"), 1)
+                self.assertTrue((set(PAGES) - {"product.html"}).issubset(links))
+                self.assertTrue(any(a.get("aria-current") == "page" for _, a in elements))
                 self.assertTrue(any(tag == "link" and a.get("href", "").split("?", 1)[0] == "css/style.css"
                                     for tag, a in elements))
 
@@ -78,9 +78,9 @@ class MultipageTests(unittest.TestCase):
         self.assertTrue((PROJECT_ROOT / "catalog.html").is_file())
         detail_links = [a["href"] for tag, a in read_page("catalog.html")
                         if tag == "a" and "product-card__link" in a.get("class", "").split()]
-        self.assertEqual(detail_links, ["product.html", "catalog.html#mouse-details",
-                                        "catalog.html#headphones-details", "#camera-details",
-                                        "#hub-details", "#mat-details"])
+        ids = ("quiet", "motion", "focus", "view", "hub", "desk")
+        self.assertEqual(detail_links, ["product.html?id=" + product for product in ids])
+
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
 // Демонстрационные данные магазина. Цена и скидка хранятся числами.
 const products = [
-    { id: 'quiet', name: 'Клавиатура Quiet', price: 4990, discount: 0, inStock: true, popular: true, isNew: false, href: 'product.html' },
-    { id: 'motion', name: 'Мышь Motion', price: 2490, discount: 0, inStock: true, popular: true, isNew: false, href: 'catalog.html#mouse-details' },
-    { id: 'focus', name: 'Наушники Focus', price: 6990, discount: 0, inStock: true, popular: true, isNew: false, href: 'catalog.html#headphones-details' },
-    { id: 'view', name: 'Веб-камера View', price: 2990, discount: 0, inStock: true, popular: false, isNew: true, href: 'catalog.html#camera-details' },
-    { id: 'hub', name: 'USB-концентратор Hub', price: 1790, discount: 0, inStock: true, popular: false, isNew: true, href: 'catalog.html#hub-details' },
-    { id: 'desk', name: 'Коврик Desk', price: 1100, discount: 10, inStock: true, popular: false, isNew: true, href: 'catalog.html#mat-details' },
+    { id: 'quiet', name: 'Клавиатура Quiet', price: 4990, discount: 0, inStock: true, popular: true, isNew: false, href: 'product.html?id=quiet' },
+    { id: 'motion', name: 'Мышь Motion', price: 2490, discount: 0, inStock: true, popular: true, isNew: false, href: 'product.html?id=motion' },
+    { id: 'focus', name: 'Наушники Focus', price: 6990, discount: 0, inStock: true, popular: true, isNew: false, href: 'product.html?id=focus' },
+    { id: 'view', name: 'Веб-камера View', price: 2990, discount: 0, inStock: true, popular: false, isNew: true, href: 'product.html?id=view' },
+    { id: 'hub', name: 'USB-концентратор Hub', price: 1790, discount: 0, inStock: true, popular: false, isNew: true, href: 'product.html?id=hub' },
+    { id: 'desk', name: 'Коврик Desk', price: 1100, discount: 10, inStock: true, popular: false, isNew: true, href: 'product.html?id=desk' },
 ];
 
 const priceFormatter = new Intl.NumberFormat('ru-RU', {

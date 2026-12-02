@@ -4,7 +4,7 @@ import { test, after } from 'node:test';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ headless: true });
 after(() => browser.close());
-const pages = ['index.html', 'catalog.html', 'product.html', 'order.html', 'contacts.html'];
+const pages = ['index.html', 'catalog.html', 'order.html', 'contacts.html', 'favorites.html', 'cart.html', 'account.html'];
 async function open(name, check, width = 1280) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     try {
@@ -12,16 +12,16 @@ async function open(name, check, width = 1280) {
         await check(page);
     } finally { await page.close(); }
 }
-test('navigation reaches all five routes with unique page titles', () => open('index.html', async page => {
+test('navigation reaches all top-level routes with unique page titles', () => open('index.html', async page => {
     const titles = new Set();
     for (const file of pages) {
-        await page.locator('.site-nav a[href="' + file + '"]').click();
+        await page.locator('.site-header a[href="' + file + '"]').click();
         assert.ok(page.url().endsWith(file));
         titles.add(await page.title());
         assert.equal(await page.locator('main').count(), 1);
-        assert.equal(await page.locator('.site-nav [aria-current="page"]').getAttribute('href'), file);
+        assert.equal(await page.locator('.site-header [aria-current="page"]').getAttribute('href'), file);
     }
-    assert.equal(titles.size, 5);
+    assert.equal(titles.size, pages.length);
 }));
 test('standalone form validates and never transmits data', () => open('order.html', async page => {
     const errors = [];

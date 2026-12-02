@@ -3,22 +3,23 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Каталог учебного интернет-магазина. Контрольная работа №1.">
+        <meta name="description" content="Клавиатуры, мыши, наушники и аксессуары в каталоге ShopProject.">
         <meta name="author" content="Чернышев Антон Дмитриевич, ЭФБО-02-25">
-        <title>Каталог — Учебный интернет-магазин</title>
+        <title>Каталог — ShopProject</title>
         <link rel="stylesheet" href="css/style.css?v=kr4">
         <link rel="stylesheet" href="css/responsive.css?v=kr4">
-        <link rel="stylesheet" href="css/shop.css?v=kr4">
+        <link rel="stylesheet" href="css/shop.css?v=kr4-profile">
         <script src="js/theme.js?v=kr4"></script>
         <script src="js/header.js?v=kr4" defer></script>
         <script src="js/data.js?v=kr4" defer></script>
-        <script src="js/shop.js?v=kr4" defer></script>
+        <script src="js/account.js?v=kr4-profile" defer></script>
+        <script src="js/shop.js?v=kr4-profile" defer></script>
     </head>
     <body>
         <header class="site-header">
             <div class="site-header__inner">
                 <div class="site-header__toolbar">
-                    <a class="site-header__logo" href="index.html">ShopProject</a>
+                    <a class="site-header__logo" href="index.html" aria-label="ShopProject — главная">ShopProject</a>
                     <div class="site-header__controls">
                         <button class="button theme-toggle" type="button" hidden>Тёмная тема</button>
                         <button class="button site-nav-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Меню</button>
@@ -27,13 +28,7 @@
                 <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
                     <ul class="site-nav__list">
                         <li class="site-nav__item">
-                            <a class="site-nav__link" href="index.html">Главная</a>
-                        </li>
-                        <li class="site-nav__item">
                             <a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a>
-                        </li>
-                        <li class="site-nav__item">
-                            <a class="site-nav__link" href="product.html">Товар</a>
                         </li>
                         <li class="site-nav__item">
                             <a class="site-nav__link" href="order.html">Заявка</a>
@@ -43,9 +38,7 @@
                         </li>
                         <li class="site-nav__item"><a class="site-nav__link" href="favorites.html">Избранное</a></li>
                         <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина<span data-cart-count hidden></span></a></li>
-                        <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-                        <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-                        <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Контакты внизу</a></li>
+                        <li class="site-nav__item"><a class="site-nav__link" href="account.html">Аккаунт</a></li>
                     </ul>
                 </nav>
             </div>
@@ -103,88 +96,63 @@
                         <p class="product-card__description">Компактная проводная клавиатура.</p>
                         <p class="product-card__price">4 990 ₽</p>
                         <div class="product-card__actions">
-                            <a class="product-card__link" href="product.html">Подробнее</a>
-                            <a class="button button--primary" href="order.html">Заявка</a>
+                            <a class="product-card__link" href="product.html?id=quiet">Подробнее</a>
+                            <a class="button button--primary" href="order.html?id=quiet">Заявка</a>
                         </div>
                     </article>
-                    <article class="product-card" data-product-id="motion">
+                    <article class="product-card" data-product-id="motion" id="mouse-details">
                         <h3 class="product-card__title">Мышь Motion</h3>
                         <p class="product-card__description">Беспроводная мышь для повседневной работы.</p>
                         <p class="product-card__price">2 490 ₽</p>
                         <div class="product-card__actions">
-                            <a class="product-card__link" href="catalog.html#mouse-details">Подробнее</a>
-                            <a class="button button--primary" href="order.html">Заявка</a>
+                            <a class="product-card__link" href="product.html?id=motion">Подробнее</a>
+                            <a class="button button--primary" href="order.html?id=motion">Заявка</a>
                         </div>
                     </article>
-                    <article class="product-card" data-product-id="focus">
+                    <article class="product-card" data-product-id="focus" id="headphones-details">
                         <h3 class="product-card__title">Наушники Focus</h3>
                         <p class="product-card__description">Наушники с микрофоном для звонков.</p>
                         <p class="product-card__price">6 990 ₽</p>
                         <div class="product-card__actions">
-                            <a class="product-card__link" href="catalog.html#headphones-details">Подробнее</a>
-                            <a class="button button--primary" href="order.html">Заявка</a>
+                            <a class="product-card__link" href="product.html?id=focus">Подробнее</a>
+                            <a class="button button--primary" href="order.html?id=focus">Заявка</a>
                         </div>
                     </article>
-                    <article class="product-card" data-product-id="view">
+                    <article class="product-card" data-product-id="view" id="camera-details">
                         <h3 class="product-card__title">Веб-камера View</h3>
                         <p class="product-card__description">Камера для видеозвонков и онлайн-занятий.</p>
                         <p class="product-card__price">2 990 ₽</p>
                         <div class="product-card__actions">
-                            <a class="product-card__link" href="#camera-details">Подробнее</a>
-                            <a class="button button--primary" href="order.html">Заявка</a>
+                            <a class="product-card__link" href="product.html?id=view">Подробнее</a>
+                            <a class="button button--primary" href="order.html?id=view">Заявка</a>
                         </div>
                     </article>
-                    <article class="product-card" data-product-id="hub">
+                    <article class="product-card" data-product-id="hub" id="hub-details">
                         <h3 class="product-card__title">USB-концентратор Hub</h3>
                         <p class="product-card__description">Дополнительные USB-порты для периферии.</p>
                         <p class="product-card__price">1 790 ₽</p>
                         <div class="product-card__actions">
-                            <a class="product-card__link" href="#hub-details">Подробнее</a>
-                            <a class="button button--primary" href="order.html">Заявка</a>
+                            <a class="product-card__link" href="product.html?id=hub">Подробнее</a>
+                            <a class="button button--primary" href="order.html?id=hub">Заявка</a>
                         </div>
                     </article>
-                    <article class="product-card" data-product-id="desk">
+                    <article class="product-card" data-product-id="desk" id="mat-details">
                         <h3 class="product-card__title">Коврик Desk</h3>
                         <p class="product-card__description">Тканевый коврик для рабочего стола.</p>
                         <p class="product-card__price">990 ₽ <small>· скидка 10%</small></p>
                         <div class="product-card__actions">
-                            <a class="product-card__link" href="#mat-details">Подробнее</a>
-                            <a class="button button--primary" href="order.html">Заявка</a>
+                            <a class="product-card__link" href="product.html?id=desk">Подробнее</a>
+                            <a class="button button--primary" href="order.html?id=desk">Заявка</a>
                         </div>
                     </article>
                 </div>
                 </section>
             </div>
-            <section class="section" id="mouse-details">
-                <h2 class="section__title">Мышь Motion</h2>
-                <p>Беспроводное подключение через USB-приёмник, вес 72 г, разрешение 800–2400 DPI.</p>
-                <a href="order.html">Оставить заявку</a>
-            </section>
-            <section class="section" id="headphones-details">
-                <h2 class="section__title">Наушники Focus</h2>
-                <p>Подключение USB-C, съёмный микрофон, вес 240 г.</p>
-                <a href="order.html">Оставить заявку</a>
-            </section>
-            <section class="section" id="camera-details">
-                <h2 class="section__title">Веб-камера View</h2>
-                <p>Учебная модель: разрешение 1920 × 1080, подключение USB, крепление на монитор.</p>
-                <a href="order.html">Оставить заявку</a>
-            </section>
-            <section class="section" id="hub-details">
-                <h2 class="section__title">USB-концентратор Hub</h2>
-                <p>Учебная модель: четыре USB-порта для мыши, клавиатуры и других устройств.</p>
-                <a href="order.html">Оставить заявку</a>
-            </section>
-            <section class="section" id="mat-details">
-                <h2 class="section__title">Коврик Desk</h2>
-                <p>Учебная модель: размер 800 × 300 мм, тканевая поверхность и нескользящая основа.</p>
-                <a href="order.html">Оставить заявку</a>
-            </section>
             <section class="section" id="comparison">
                 <h2 class="section__title">Сравнение товаров</h2>
                 <div class="table-scroll" role="region" aria-label="Таблица сравнения товаров" tabindex="0">
                     <table class="product-table product-table--comparison">
-                        <caption class="product-table__caption">Сравнение трёх учебных моделей</caption>
+                        <caption class="product-table__caption">Сравнение трёх моделей</caption>
                         <thead class="product-table__head">
                             <tr>
                                 <th class="product-table__cell" scope="col">Параметр</th>
@@ -220,7 +188,7 @@
         </main>
         <footer class="site-footer" id="contacts">
             <div class="site-footer__inner">
-                <p><strong>ShopProject</strong> · Учебный магазин электроники</p>
+                <p><strong>ShopProject</strong> · Электроника и аксессуары</p>
                 <p>© 2026 · Чернышев Антон Дмитриевич · ЭФБО-02-25</p>
                 <a href="contacts.html">Контакты проекта</a>
             </div>

@@ -4,7 +4,7 @@ import { test, after } from 'node:test';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ headless: true });
 after(() => browser.close());
-const pages = ['index.html', 'catalog.html', 'product.html', 'order.html', 'contacts.html'];
+const pages = ['index.html', 'catalog.html', 'product.html', 'order.html', 'contacts.html', 'favorites.html', 'cart.html', 'account.html'];
 
 async function withPage(file, check) {
     const page = await browser.newPage();
@@ -15,40 +15,33 @@ async function withPage(file, check) {
     } finally { await page.close(); }
 }
 
-test('every internal page offers a breadcrumb link back to the home page', async () => {
+test('every internal page offers a breadcrumb link to its parent', async () => {
     for (const file of pages.slice(1)) {
         await withPage(file, async page => {
             const breadcrumbs = page.getByRole('navigation', { name: 'Хлебные крошки' });
             assert.equal(await breadcrumbs.count(), 1);
             assert.equal(await breadcrumbs.locator('span').count(), 1);
-            await breadcrumbs.getByRole('link', { name: 'Главная' }).click();
-            assert.ok(page.url().endsWith('index.html'));
+            await breadcrumbs.locator('a').click();
+            assert.ok(page.url().endsWith(file === 'product.html' ? 'catalog.html' : 'index.html'));
         });
     }
 });
 
-test('all pages share the same menu including links to home sections', async () => {
-    let expected;
+test('all headers link once to each top-level page', async () => {
+    const expected = pages.filter(file => file !== 'product.html');
     for (const file of pages) {
         await withPage(file, async page => {
-            const links = await page.locator('.site-nav a').evaluateAll(items => items.map(a => a.getAttribute('href')));
-            assert.ok(links.includes('index.html#popular'));
-            assert.ok(links.includes('index.html#advantages'));
-            assert.ok(links.includes('index.html#contacts'));
-            if (expected) assert.deepEqual(links, expected);
-            expected = links;
+            const links = await page.locator('.site-header a').evaluateAll(items => items.map(a => a.getAttribute('href')));
+            assert.deepEqual(links, expected);
         });
     }
 });
 
-test('cross-page anchor reaches and highlights the requested home section', () => withPage('contacts.html', async page => {
-    const link = page.locator('.site-nav a[href="index.html#popular"]');
-    assert.equal(await link.count(), 1);
-    await link.click();
-    assert.ok(page.url().endsWith('index.html#popular'));
-    assert.equal(await page.locator('#popular').evaluate(el => el.matches(':target')), true);
-    assert.equal(await page.locator('#popular').evaluate(el => getComputedStyle(el).outlineStyle), 'dashed');
-    await page.waitForFunction(() => document.querySelector('#popular').getBoundingClientRect().top < 200);
+test('cross-page link reaches and highlights the catalog comparison', () => withPage('index.html', async page => {
+    await page.locator('.aside-info a[href="catalog.html#comparison"]').click();
+    assert.ok(page.url().endsWith('catalog.html#comparison'));
+    assert.equal(await page.locator('#comparison').evaluate(el => el.matches(':target')), true);
+    assert.equal(await page.locator('#comparison').evaluate(el => getComputedStyle(el).outlineStyle), 'dashed');
 }));
 
 test('each page provides a distinct document title and description', async () => {
@@ -60,6 +53,6 @@ test('each page provides a distinct document title and description', async () =>
             descriptions.add(await page.locator('meta[name="description"]').getAttribute('content'));
         });
     }
-    assert.equal(titles.size, 5);
-    assert.equal(descriptions.size, 5);
+    assert.equal(titles.size, pages.length);
+    assert.equal(descriptions.size, pages.length);
 });

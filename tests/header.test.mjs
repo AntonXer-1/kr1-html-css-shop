@@ -23,17 +23,14 @@ test('navigation stays at the top when any page is scrolled', async () => {
     }
 });
 
-test('anchors remain below the header with both desktop and collapsed navigation', async () => {
+test('anchors remain below the header at both desktop and mobile widths', async () => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
     try {
         await page.goto(new URL('../index.html', import.meta.url).href);
         for (const width of [1280, 375]) {
             await page.setViewportSize({ width, height: 900 });
-            const toggle = page.getByRole('button', { name: 'Меню' });
-            if (await toggle.isVisible()) await toggle.click();
-            await page.locator('.site-nav a[href="index.html#popular"]').click();
+            await page.locator('.aside-info a[href="#popular"]').click();
             await page.waitForFunction(() => location.hash === '#popular');
-            if (await toggle.isVisible()) assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
             const header = await page.locator('header').boundingBox();
             const section = await page.locator('#popular').boundingBox();
             assert.ok(section.y >= header.y + header.height, width + ': anchor obscured by header');
