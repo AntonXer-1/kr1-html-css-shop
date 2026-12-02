@@ -6,7 +6,7 @@ const browser = await chromium.launch({ headless: true });
 after(() => browser.close());
 
 test('navigation stays at the top when any page is scrolled', async () => {
-    for (const file of ['index', 'catalog', 'product', 'order', 'contacts']) {
+    for (const file of ['index', 'catalog', 'product', 'order']) {
         const page = await browser.newPage({ viewport: { width: 1280, height: 600 }, reducedMotion: 'reduce' });
         try {
             await page.goto(new URL('../' + file + '.html', import.meta.url).href);

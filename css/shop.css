@@ -147,3 +147,11 @@
 .account-form h2 {
     margin-top: 0;
 }
+
+.site-footer__contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    font-style: normal;
+    overflow-wrap: anywhere;
+}

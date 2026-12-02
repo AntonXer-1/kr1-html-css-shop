@@ -57,7 +57,9 @@ test('FAQ answers can be opened from the keyboard without custom JavaScript', ()
 
 test('comparison table scrolls inside its container on a narrow screen', () => open('catalog.html', async page => {
     const table = page.locator('#comparison table');
-    assert.equal(await table.locator('caption').count(), 1);
+    assert.match(await table.locator('caption').innerText(), /клавиатура Quiet\s+и\s+мышь Motion/);
+    assert.match(await table.innerText(), /Видеовстречи/);
+    assert.match(await table.innerText(), /17\s460/);
     assert.equal(await table.locator('thead th[scope="col"]').count(), 4);
     assert.equal(await table.locator('tbody th[scope="row"]').count(), 3);
     assert.equal(await page.locator('.table-scroll').evaluate(el => el.scrollWidth > el.clientWidth), true);

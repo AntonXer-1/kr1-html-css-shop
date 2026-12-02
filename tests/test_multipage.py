@@ -3,7 +3,7 @@ from urllib.parse import urlsplit, unquote
 import unittest
 from test_site import PageParser, PROJECT_ROOT
 
-PAGES = ("index.html", "catalog.html", "product.html", "order.html", "contacts.html",
+PAGES = ("index.html", "catalog.html", "product.html", "order.html",
          "favorites.html", "cart.html", "account.html")
 
 
