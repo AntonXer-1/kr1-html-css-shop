@@ -5,6 +5,7 @@ export const shopAccount = (() => {
     "shopproject-favorites",
     "shopproject-cart",
     "shopproject-recent",
+    "shopproject-kits",
   ];
 
   function readProfile(login) {

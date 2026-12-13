@@ -1,8 +1,16 @@
+import { Link } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import { shopAccount } from "./account.js";
 import { load, save, recordView } from "./store";
-import { products } from "./data";
-import { Account } from "./Account";
+import {
+  Routes,
+  Route,
+  useLocation,
+  useParams,
+  Navigate,
+} from "react-router-dom";
+import { getProducts, getProductById } from "./api/productsApi";
+import { Account } from "./Account.jsx";
 import { Order } from "./Order";
 import { Cart } from "./Cart";
 import { Cards, Catalog, Product } from "./Products";
@@ -71,9 +79,9 @@ function Header({ page, count }) {
       >
         <div className="site-header__inner">
           <div className="site-header__toolbar">
-            <a className="site-header__logo" href="index.html">
+            <Link className="site-header__logo" to="/">
               ShopProject
-            </a>
+            </Link>
             <div className="site-header__controls">
               <button
                 className="button theme-toggle"
@@ -111,17 +119,17 @@ function Header({ page, count }) {
                 "account",
               ].map((key) => (
                 <li className="site-nav__item" key={key}>
-                  <a
+                  <Link
                     className={
                       "site-nav__link" +
                       (page === key ? " site-nav__link--active" : "")
                     }
                     aria-current={page === key ? "page" : undefined}
-                    href={key === "contacts" ? "#contacts" : key + ".html"}
+                    to={key === "contacts" ? "#contacts" : "/" + key}
                   >
                     {pages[key] || "Контакты"}
                     {key === "cart" && count > 0 ? " (" + count + ")" : ""}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -150,7 +158,7 @@ function Home({ shop }) {
       <section className="section" id="popular">
         <h2 className="section__title">Популярные товары</h2>
         <Cards
-          items={products.filter((p) => p.popular)}
+          items={shop.products.filter((p) => p.popular)}
           shop={shop}
           order={(p) => {
             setSelected(p);
@@ -166,7 +174,12 @@ function Home({ shop }) {
         onClose={() => setSelected(null)}
       >
         {selected && (
-          <Order selected={selected} close={() => dialog.current.close()} />
+          <Order
+            products={shop.products}
+            login={shop.login}
+            selected={selected}
+            close={() => dialog.current.close()}
+          />
         )}
       </dialog>
     </>
@@ -184,15 +197,34 @@ export function App() {
   );
 }
 function Shop({ login, change }) {
-  const [url, setUrl] = useState(() => new URL(location.href));
-  const page = url.pathname.split("/").pop().replace(".html", "") || "index";
-  const selected = products.find(
-    (p) =>
-      p.id ===
-      (url.searchParams.get("id") ?? (page === "product" ? "quiet" : null)),
-  );
-  const title =
-    page === "product" ? selected?.name || "Товар не найден" : pages[page];
+  const url = useLocation();
+  const page = url.pathname.split("/")[1].replace(".html", "") || "index";
+  const [products, setProducts] = useState(null);
+  const [error, setError] = useState(false);
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    let active = true;
+    setError(false);
+    getProducts()
+      .then((data) => {
+        if (active) setProducts(data);
+      })
+      .catch(() => {
+        if (active) setError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
+  useEffect(() => {
+    document.title = (pages[page] || "404") + " — ShopProject";
+    if (!products) return;
+    if (url.hash) document.getElementById(url.hash.slice(1))?.scrollIntoView();
+    else {
+      window.scrollTo(0, 0);
+      document.getElementById("top").focus({ preventScroll: true });
+    }
+  }, [url, products]);
   const [message, notify] = useState("");
   function useList(name, initial) {
     const key = "shopproject-" + name;
@@ -224,99 +256,176 @@ function Shop({ login, change }) {
     else delete next[p.id];
     setCart(next, p.name + " в корзине: " + qty);
   }
-  const shop = { cart, favorites, toggle, adjust };
-  const count = products.reduce((sum, p) => sum + (cart[p.id] || 0), 0);
 
-  // Обычные ссылки сохраняют свои адреса и открываются в новой вкладке с Cmd/Ctrl.
-  useEffect(() => {
-    function back() {
-      setUrl(new URL(location.href));
-    }
-    window.addEventListener("popstate", back);
-    return () => window.removeEventListener("popstate", back);
-  }, []);
-  function navigate(e) {
-    const a = e.target.closest("a");
-    if (
-      !a ||
-      e.metaKey ||
-      e.ctrlKey ||
-      e.shiftKey ||
-      e.altKey ||
-      a.origin !== location.origin ||
-      a.getAttribute("href").startsWith("#")
-    )
-      return;
-    e.preventDefault();
-    history.pushState(null, "", a.href);
-    setUrl(new URL(location.href));
-  }
-  useEffect(() => {
-    document.title = title + " — ShopProject";
-    if (page === "product" && selected)
-      setRecent(recordView(recent, selected.id), "");
-    const fragment = location.hash.slice(1);
-    if (fragment) document.getElementById(fragment)?.scrollIntoView();
-    else {
-      window.scrollTo(0, 0);
-      document.getElementById("top").focus({ preventScroll: true });
-    }
-  }, [url]);
-
+  const [kits, setKits] = useList("kits", []);
+  const shop = { cart, favorites, toggle, adjust, products, login };
+  const count = Object.values(cart).reduce((a, b) => a + b, 0);
+  const id = new URLSearchParams(url.search).get("id");
+  const selected = products?.find((p) => p.id === id);
   return (
-    <div onClick={navigate}>
+    <>
       <Header page={page} count={count} />
       <main className="site-main" id="top" tabIndex={-1}>
         {page !== "index" && (
           <nav className="breadcrumbs" aria-label="Хлебные крошки">
-            <a className="breadcrumbs__link" href="index.html">
+            <Link className="breadcrumbs__link" to="/">
               Главная
-            </a>
-            {page === "product" && (
-              <a className="breadcrumbs__link" href="catalog.html">
-                Каталог
-              </a>
+            </Link>
+            {page === "catalog" && url.pathname.split("/")[2] ? (
+              <>
+                <Link className="breadcrumbs__link" to="/catalog">
+                  Каталог
+                </Link>
+                <span className="breadcrumbs__current">
+                  {products?.find(
+                    (p) =>
+                      String(p.number) === url.pathname.split("/")[2] ||
+                      p.id === url.pathname.split("/")[2],
+                  )?.name || "Товар"}
+                </span>
+              </>
+            ) : (
+              <span className="breadcrumbs__current">
+                {pages[page] || "404"}
+              </span>
             )}
-            <span className="breadcrumbs__current" aria-current="page">
-              {title}
-            </span>
           </nav>
         )}
-        {page === "index" && <Home shop={shop} />}
-        {page === "catalog" && (
-          <Catalog
-            shop={shop}
-            recent={recent
-              .map((id) => products.find((p) => p.id === id))
-              .filter(Boolean)}
-            clear={() => setRecent([], "История очищена")}
-          />
-        )}
-        {page === "product" && <Product p={selected} shop={shop} />}
-        {page === "order" && <Order key={selected?.id} selected={selected} />}
-        {page === "account" && <Account login={login} change={change} />}
-        {page === "cart" && <Cart cart={cart} adjust={adjust} />}
-        {page === "favorites" && (
-          <>
-            <h1>Избранное</h1>
-            {favorites.length ? (
-              <Cards
-                items={products.filter((p) => favorites.includes(p.id))}
-                shop={shop}
+        {error ? (
+          <section role="alert">
+            <p>Не удалось загрузить каталог.</p>
+            <button className="button" onClick={() => retry(attempt + 1)}>
+              Повторить загрузку
+            </button>
+          </section>
+        ) : !products ? (
+          <p role="status">Загружаем товары…</p>
+        ) : (
+          <Routes>
+            <Route path="/" element={<Home shop={shop} />} />
+            <Route
+              path="/catalog"
+              element={
+                <Catalog
+                  shop={shop}
+                  recent={recent
+                    .map((id) => products.find((p) => p.id === id))
+                    .filter(Boolean)}
+                  clear={() => setRecent([], "История очищена")}
+                />
+              }
+            />
+            <Route
+              path="/catalog/:productId"
+              element={
+                <ProductPage
+                  shop={shop}
+                  remember={(id) => setRecent(recordView(recent, id), "")}
+                />
+              }
+            />
+            <Route
+              path="/order"
+              element={
+                <Order
+                  key={id}
+                  products={products}
+                  login={login}
+                  selected={selected}
+                />
+              }
+            />
+            <Route
+              path="/account"
+              element={<Account login={login} change={change} />}
+            />
+            <Route
+              path="/cart"
+              element={
+                <Cart
+                  products={products}
+                  cart={cart}
+                  adjust={adjust}
+                  kits={kits}
+                  setKits={setKits}
+                  setCart={setCart}
+                />
+              }
+            />
+            <Route
+              path="/favorites"
+              element={
+                <>
+                  <h1>Избранное</h1>
+                  {favorites.length ? (
+                    <Cards
+                      items={products.filter((p) => favorites.includes(p.id))}
+                      shop={shop}
+                    />
+                  ) : (
+                    <p>
+                      Здесь пока нет товаров.{" "}
+                      <Link to="/catalog">Открыть каталог</Link>
+                    </p>
+                  )}
+                </>
+              }
+            />
+            {Object.keys(pages).map((key) => (
+              <Route
+                key={key}
+                path={"/" + key + ".html"}
+                element={
+                  <Navigate
+                    replace
+                    to={
+                      (key === "index"
+                        ? "/"
+                        : key === "product"
+                          ? "/catalog/" + encodeURIComponent(id || "quiet")
+                          : "/" + key + url.search) + url.hash
+                    }
+                  />
+                }
               />
-            ) : (
-              <p>
-                Здесь пока нет товаров.{" "}
-                <a href="catalog.html">Открыть каталог</a>
-              </p>
-            )}
-          </>
+            ))}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
         )}
       </main>
       <Footer />
       <p className="shop-status" role="status">
         {message}
       </p>
-    </div>
+    </>
+  );
+}
+function NotFoundPage() {
+  return (
+    <>
+      <h1>404 — Страница не найдена</h1>
+      <Link to="/catalog">Открыть каталог</Link>
+    </>
+  );
+}
+function ProductPage({ shop, remember }) {
+  const { productId } = useParams();
+  const [item, setItem] = useState(null);
+  useEffect(() => {
+    let active = true;
+    getProductById(productId, shop.products).then((p) => {
+      if (!active) return;
+      setItem(p);
+      if (p) remember(p.id);
+      document.title = (p?.name || "Товар не найден") + " — ShopProject";
+    });
+    return () => {
+      active = false;
+    };
+  }, [productId, shop.products]);
+  return item === null ? (
+    <p role="status">Загрузка…</p>
+  ) : (
+    <Product p={item} shop={shop} />
   );
 }

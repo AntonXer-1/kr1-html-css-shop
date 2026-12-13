@@ -1,7 +1,7 @@
+import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import {
-  products,
-  details,
+  getProductStatus,
   calculateFinalPrice,
   formatPrice,
   createProductSummary,
@@ -38,46 +38,7 @@ export function Cards({ items, shop, order }) {
   return (
     <div className="products-grid">
       {items.map((p) => (
-        <article
-          key={p.id}
-          data-product-id={p.id}
-          className={
-            "product-card" + (p.id === "quiet" ? " product-card--featured" : "")
-          }
-        >
-          {p.id === "quiet" && (
-            <span className="product-card__badge">Популярный</span>
-          )}
-          <h3 className="product-card__title">{p.name}</h3>
-          <p className="product-card__description">
-            {details[p.id].description}
-          </p>
-          <p className="product-card__price">
-            {p.discount > 0 && <del>{formatPrice(p.price)}</del>}{" "}
-            {formatPrice(calculateFinalPrice(p))}
-          </p>
-          <div className="product-card__actions">
-            <a className="product-card__link" href={p.href}>
-              Подробнее
-            </a>
-            {order ? (
-              <button
-                className="button button--primary"
-                onClick={() => order(p)}
-              >
-                Заказать
-              </button>
-            ) : (
-              <a
-                className="button button--primary"
-                href={"order.html?id=" + p.id}
-              >
-                Заявка
-              </a>
-            )}
-          </div>
-          <Actions p={p} shop={shop} />
-        </article>
+        <ProductCard key={p.id} p={p} shop={shop} order={order} />
       ))}
     </div>
   );
@@ -85,14 +46,16 @@ export function Cards({ items, shop, order }) {
 export function Catalog({ shop, recent, clear }) {
   const [filters, setFilters] = useState({});
   const [sort, setSort] = useState("");
-  const items = selectProducts(filters, sort);
+  const products = shop.products;
+  const items = selectProducts(products, filters, sort);
   useEffect(() => {
     const desk = products.find((p) => p.id === "desk");
-    console.log(
-      createProductSummary(desk),
-      "Скидка",
-      formatPrice(calculateDiscount(desk)),
-    );
+    if (desk)
+      console.log(
+        createProductSummary(desk),
+        "Скидка",
+        formatPrice(calculateDiscount(desk)),
+      );
   }, []);
   function apply(e) {
     e.preventDefault();
@@ -103,15 +66,15 @@ export function Catalog({ shop, recent, clear }) {
       <h1>Каталог товаров</h1>
       <p>
         <a href="#comparison">Сравнить комплекты</a> ·{" "}
-        <a href="index.html#faq">Частые вопросы</a>
+        <Link to="/#faq">Частые вопросы</Link>
       </p>
       {recent.length > 0 && (
         <section className="recent">
           <h2>Недавно смотрели</h2>
           {recent.map((p) => (
-            <a key={p.id} href={p.href}>
+            <Link key={p.id} to={p.href}>
               {p.name}
-            </a>
+            </Link>
           ))}
           <button className="button" onClick={clear}>
             Очистить историю
@@ -120,6 +83,7 @@ export function Catalog({ shop, recent, clear }) {
       )}
       <div className="catalog-layout">
         <Filters
+          categories={[...new Set(products.map((p) => p.category))]}
           apply={apply}
           reset={() => {
             setFilters({});
@@ -155,12 +119,21 @@ export function Catalog({ shop, recent, clear }) {
   );
 }
 export function Product({ p, shop }) {
-  if (!p) return <h1>Товар не найден</h1>;
-  const d = details[p.id];
+  if (!p)
+    return (
+      <>
+        <h1>Товар не найден</h1>
+        <Link to="/catalog">Вернуться в каталог</Link>
+      </>
+    );
+  const d = p;
   return (
     <>
       <section className="section product-details">
         <h1>{p.name}</h1>
+        <p>
+          {p.category} · {getProductStatus(p)}
+        </p>
         {p.id === "quiet" && <Keyboard />}
         <p>{d.description}</p>
         <p>{d.overview}</p>
@@ -173,9 +146,9 @@ export function Product({ p, shop }) {
             <li key={text}>{text}</li>
           ))}
         </ul>
-        <a className="button button--primary" href={"order.html?id=" + p.id}>
+        <Link className="button button--primary" to={"/order?id=" + p.id}>
           Оставить заявку
-        </a>{" "}
+        </Link>{" "}
         <a href="#specifications">Характеристики</a>
         <Actions shop={shop} p={p} />
       </section>
@@ -206,5 +179,44 @@ export function Product({ p, shop }) {
         </table>
       </section>
     </>
+  );
+}
+
+function ProductCard({ p, shop, order }) {
+  return (
+    <article
+      data-product-id={p.id}
+      className={
+        "product-card" + (p.id === "quiet" ? " product-card--featured" : "")
+      }
+    >
+      {p.id === "quiet" && (
+        <span className="product-card__badge">Популярный</span>
+      )}
+      <h3 className="product-card__title">{p.name}</h3>
+      <p className="product-card__description">{p.description}</p>
+      <small>
+        {p.category} · {getProductStatus(p)}
+      </small>
+      <p className="product-card__price">
+        {p.discount > 0 && <del>{formatPrice(p.price)}</del>}{" "}
+        {formatPrice(calculateFinalPrice(p))}
+      </p>
+      <div className="product-card__actions">
+        <Link className="product-card__link" to={p.href}>
+          Подробнее
+        </Link>
+        {order ? (
+          <button className="button button--primary" onClick={() => order(p)}>
+            Заказать
+          </button>
+        ) : (
+          <Link className="button button--primary" to={"/order?id=" + p.id}>
+            Заявка
+          </Link>
+        )}
+      </div>
+      <Actions p={p} shop={shop} />
+    </article>
   );
 }

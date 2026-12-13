@@ -1,4 +1,4 @@
-export function Filters({ apply, reset }) {
+export function Filters({ apply, reset, categories }) {
   return (
     <aside className="catalog-filters" aria-labelledby="filters-title">
       <h2 className="catalog-filters__title" id="filters-title">
@@ -33,6 +33,9 @@ export function Filters({ apply, reset }) {
             <option value="all">Все товары</option>
             <option value="popular">Популярные</option>
             <option value="new">Новинки</option>
+            {categories.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
           </select>
         </div>
         <fieldset className="filters-form__group">

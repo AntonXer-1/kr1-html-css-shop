@@ -3,16 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.jsx --bundle --minify --jsx=automatic --outfile=js/app.js",
-    "dev": "npm run build -- --servedir=. --watch",
+    "build": "vite build && node publish.mjs",
+    "dev": "vite",
     "test": "node --test tests/react.test.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
     "esbuild": "^0.28.2",
-    "playwright": "^1.66.0"
+    "playwright": "^1.66.0",
+    "vite": "^7.3.8"
   }
 }

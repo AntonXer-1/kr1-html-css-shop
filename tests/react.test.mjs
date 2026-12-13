@@ -1,14 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { recordView, selectProducts, totals } from "../src/store.js";
-import { products, details } from "../src/data.js";
+import products from "../public/products.json" with { type: "json" };
 test("Все карточки имеют характеристики", () => {
   assert.equal(products.length, 9);
-  for (const p of products) assert.ok(details[p.id].specs);
+  for (const p of products) assert.ok(p.specs);
 });
 test("Сортировка после фильтра учитывает скидку", () =>
   assert.deepEqual(
-    selectProducts({ price_to: 1000 }, "desc").map((p) => p.id),
+    selectProducts(products, { price_to: 1000 }, "desc").map((p) => p.id),
     ["desk", "link"],
   ));
 test("Последние три просмотра без повторов", () => {

@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-const base = process.argv[2] || "http://127.0.0.1:8145/";
+const base = process.argv[2] || "http://127.0.0.1:5173/";
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const width of [375, 1440]) {
@@ -8,6 +8,10 @@ try {
     p.setDefaultTimeout(4500);
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
+    p.on("console", (m) => {
+      if (m.type() === "error" && !m.text().includes("Failed to load resource"))
+        errors.push(m.text());
+    });
     const loc = (s) => p.locator(s);
     async function go(path) {
       await p.goto(base + path);
@@ -21,8 +25,26 @@ try {
     }
     async function menu(key) {
       if (width < 920) await p.click(".site-nav-toggle");
-      await p.click('.site-nav a[href="' + key + '.html"]');
+      await p.click('.site-nav a[href$="/' + key + '"]');
     }
+    await go("");
+    await go("catalog/1");
+    assert.match(await loc("h1").innerText(), /Quiet/);
+    await go("catalog/999");
+    assert.match(await loc("h1").innerText(), /Товар не найден/);
+    await go("unknown-page");
+    assert.match(await loc("h1").innerText(), /404/);
+    await go("order");
+    await p.click("#submit-order");
+    assert.equal(await loc("[role=alert]").count(), 5);
+    await p.fill("#email", "bad");
+    await p.fill("#phone", "123");
+    await p.click("#submit-order");
+    await p.waitForSelector("#phone-error");
+    await p.waitForSelector("#email-error");
+    await p.reload();
+    assert.equal(await loc("#phone").inputValue(), "123");
+    await p.click("text=Очистить черновик");
     await go("index.html");
     await p.click(".theme-toggle");
     await p.click("text=Заказать");
@@ -44,7 +66,12 @@ try {
     await p.click("text=В корзину");
     await menu("catalog");
     await p.waitForSelector(".recent");
-    await go("cart.html");
+    await go("cart");
+    await p.fill(".shop-list__item input", "Работа");
+    await p.click("text=Сохранить комплект");
+    await p.getByRole("button", { name: "Удалить", exact: true }).click();
+    await p.click("text=Добавить комплект");
+    await p.click("text=Удалить комплект");
     await p.fill("#promo", "SHOP10");
     await p.click("text=Применить");
     await loc("[name=delivery]").last().check();
@@ -69,7 +96,7 @@ try {
     await p.waitForSelector("text=Выйти");
     await menu("cart");
     await p.waitForSelector("[data-cart-total]");
-    await go("catalog.html");
+    await go("catalog");
     await p.click("text=Очистить историю");
     await go("product.html?id=quiet");
     await loc("figure img").evaluate((image) => image.decode());
@@ -82,8 +109,18 @@ try {
     await p.selectOption("#topic", "product");
     await p.check("#agreement");
     await p.click("#submit-order");
-    await p.waitForSelector("text=Поля проверены");
+    await p.waitForSelector("text=Заявка подготовлена");
     assert.equal(await loc("html").getAttribute("data-theme"), "dark");
+    await p.route("**/products.json", (route) =>
+      route.fulfill({ status: 503, body: "" }),
+    );
+    await p.goto(base + "catalog");
+    await p.waitForSelector("text=Повторить загрузку");
+    await p.unroute("**/products.json");
+    await p.click("text=Повторить загрузку");
+    await p.waitForSelector("#catalog-category");
+    await p.selectOption("#catalog-category", "Аудио");
+    assert.equal(await loc("article").count(), 2);
     assert.deepEqual(errors, []);
     console.log(width, "OK");
     await p.close();

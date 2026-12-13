@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { shopAccount } from "./account.js";
 export function Account({ login, change }) {
@@ -42,8 +43,8 @@ export function Account({ login, change }) {
         <div className="account-form">
           <h2>{login}</h2>
           <p>
-            <a href="favorites.html">Моё избранное</a> ·{" "}
-            <a href="cart.html">Моя корзина</a>
+            <Link to="/favorites">Моё избранное</Link> ·{" "}
+            <Link to="/cart">Моя корзина</Link>
           </p>
           <button
             className="button"
