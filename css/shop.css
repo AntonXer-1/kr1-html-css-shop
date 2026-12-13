@@ -179,3 +179,7 @@
 .checkout input { min-width: 0; max-width: 100%; }
 #top:focus { outline: none; }
 .breadcrumbs__link + .breadcrumbs__link::before { content: " / "; }
+.order-form [role="alert"] { color: var(--color-danger); margin: 4px 0; }
+.shop-list__item { overflow-wrap: anywhere; }
+.shop-list__item label { min-width: 0; }
+.shop-list__item input { max-width: 100%; }

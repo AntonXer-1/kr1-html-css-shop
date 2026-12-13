@@ -18,3 +18,4 @@ __pycache__/
 .env
 .env.*
 node_modules/
+dist/

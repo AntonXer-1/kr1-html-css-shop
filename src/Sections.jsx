@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 export function Intro() {
   return (
     <>
@@ -6,9 +7,9 @@ export function Intro() {
         <p className="hero__description">
           Клавиатуры, мыши и аксессуары для работы за компьютером.
         </p>
-        <a className="button button--primary" href="catalog.html">
+        <Link className="button button--primary" to="/catalog">
           Открыть каталог
-        </a>
+        </Link>
       </section>
       <section className="section" id="advantages">
         <h2 className="section__title">Преимущества магазина</h2>
@@ -50,9 +51,9 @@ export function Faq() {
           </summary>
           <p className="faq__answer">
             Откройте{" "}
-            <a href="catalog.html#comparison">
+            <Link to="/catalog#comparison">
               сравнение комплектов в каталоге
-            </a>
+            </Link>
             . Кнопка «Подробнее» у каждой карточки ведёт к её описанию.
           </p>
         </details>
@@ -60,7 +61,7 @@ export function Faq() {
       <aside className="aside-info">
         <h2 className="aside-info__title">Помощь с выбором</h2>
         <p>Посмотрите готовые сочетания товаров и их общую стоимость.</p>
-        <a href="catalog.html#comparison">Сравнение комплектов</a> ·{" "}
+        <Link to="/catalog#comparison">Сравнение комплектов</Link> ·{" "}
         <a href="#popular">Популярные товары</a>
       </aside>
     </>
@@ -100,8 +101,8 @@ export function Bundles() {
           <table className="product-table product-table--comparison">
             <caption className="product-table__caption">
               Во все комплекты входят{" "}
-              <a href="product.html?id=quiet">клавиатура Quiet</a> и
-              <a href="product.html?id=motion">мышь Motion</a>.
+              <Link to="/catalog/1">клавиатура Quiet</Link> и
+              <Link to="/catalog/2">мышь Motion</Link>.
             </caption>
             <thead className="product-table__head">
               <tr>
@@ -128,11 +129,11 @@ export function Bundles() {
                   Только клавиатура и мышь
                 </td>
                 <td className="product-table__cell">
-                  <a href="product.html?id=desk">Коврик Desk</a>
+                  <Link to="/catalog/6">Коврик Desk</Link>
                 </td>
                 <td className="product-table__cell">
-                  <a href="product.html?id=focus">Наушники Focus</a> и{" "}
-                  <a href="product.html?id=view">веб-камера View</a>
+                  <Link to="/catalog/3">Наушники Focus</Link> и{" "}
+                  <Link to="/catalog/4">веб-камера View</Link>
                 </td>
               </tr>
               <tr>
@@ -170,8 +171,18 @@ export function Keyboard() {
       <figure className="product-details__figure">
         <img
           className="product-details__image"
-          src="images/keyboard.svg"
-          srcSet="images/keyboard-384.webp 384w, images/keyboard-640.webp 640w, images/keyboard-1280.webp 1280w"
+          src={import.meta.env.BASE_URL + "images/keyboard.svg"}
+          srcSet={[384, 640, 1280]
+            .map(
+              (w) =>
+                import.meta.env.BASE_URL +
+                "images/keyboard-" +
+                w +
+                ".webp " +
+                w +
+                "w",
+            )
+            .join(", ")}
           sizes="(min-width: 688px) 640px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
           width="640"
           height="220"

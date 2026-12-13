@@ -1,5 +1,5 @@
 import { shopAccount } from "./account.js";
-import { products, calculateFinalPrice } from "./data.js";
+import { calculateFinalPrice } from "./data.js";
 
 export function load(login, key, initial) {
   try {
@@ -25,7 +25,7 @@ export function save(login, key, value) {
   }
 }
 
-export function selectProducts(filters, sort) {
+export function selectProducts(products, filters, sort) {
   const result = products.filter((p) => {
     const price = calculateFinalPrice(p);
     return (
@@ -34,7 +34,11 @@ export function selectProducts(filters, sort) {
         .includes((filters.search || "").trim().toLowerCase()) &&
       (!filters.category ||
         filters.category === "all" ||
-        (filters.category === "new" ? p.isNew : p.popular)) &&
+        (filters.category === "new"
+          ? p.isNew
+          : filters.category === "popular"
+            ? p.popular
+            : p.category === filters.category)) &&
       price >= Number(filters.price_from || 0) &&
       price <= Number(filters.price_to || Infinity)
     );

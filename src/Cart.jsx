@@ -1,8 +1,9 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
-import { products, calculateFinalPrice, formatPrice } from "./data";
+import { calculateFinalPrice, formatPrice } from "./data";
 import { totals } from "./store";
 
-export function Cart({ cart, adjust }) {
+export function Cart({ products, cart, adjust, kits, setKits, setCart }) {
   const [code, setCode] = useState("");
   const [result, setResult] = useState("");
   const [method, setMethod] = useState("pickup");
@@ -23,9 +24,10 @@ export function Cart({ cart, adjust }) {
   return (
     <>
       <h1>Корзина</h1>
+      <Kits {...{ cart, items, kits, setKits, setCart, products }} />
       {items.length === 0 ? (
         <p>
-          Корзина пуста. <a href="catalog.html">Открыть каталог</a>
+          Корзина пуста. <Link to="/catalog">Открыть каталог</Link>
         </p>
       ) : (
         <>
@@ -33,7 +35,7 @@ export function Cart({ cart, adjust }) {
             {items.map((p) => (
               <li className="shop-list__item" key={p.id}>
                 <h2>
-                  <a href={p.href}>{p.name}</a>
+                  <Link to={p.href}>{p.name}</Link>
                 </h2>
                 <p>
                   {formatPrice(calculateFinalPrice(p))} × {cart[p.id]} ={" "}
@@ -124,9 +126,82 @@ export function Cart({ cart, adjust }) {
             <p data-cart-total="">Итого: {formatPrice(total)}</p>
           </div>
           <p>Расчёт предварительный. Оплата на сайте недоступна.</p>
-          <a href="order.html">Оставить заявку</a>
+          <Link to="/order">Оставить заявку</Link>
         </>
       )}
     </>
+  );
+}
+
+function Kits({ cart, items, kits, setKits, setCart, products }) {
+  const [name, rename] = useState("");
+  const [info, show] = useState("");
+  function saveKit(e) {
+    e.preventDefault();
+    if (!name.trim() || kits.some((k) => k.name === name.trim()))
+      return show("Введите уникальное название");
+    setKits([...kits, { name: name.trim(), cart }], "Комплект сохранён");
+    rename("");
+    show("");
+  }
+  return (
+    <section className="shop-list__item">
+      <h2>Мои комплекты</h2>
+      {!!items.length && (
+        <form className="shop-actions" onSubmit={saveKit}>
+          <label>
+            Название комплекта{" "}
+            <input
+              className="filters-form__input"
+              value={name}
+              onChange={(e) => rename(e.target.value)}
+              required
+              maxLength={40}
+            />
+          </label>
+          <button className="button">Сохранить комплект</button>
+        </form>
+      )}
+      <span role="status">{info}</span>
+      {!kits.length && !items.length && (
+        <p>Добавьте товары, чтобы сохранить их вместе.</p>
+      )}
+      {kits.map((k) => (
+        <div key={k.name}>
+          <p>
+            <strong>{k.name}</strong> ·{" "}
+            {products
+              .filter((p) => k.cart[p.id])
+              .map((p) => p.name + " × " + k.cart[p.id])
+              .join(", ")}
+          </p>
+          <div className="shop-actions">
+            <button
+              className="button"
+              onClick={() => {
+                const next = { ...cart };
+                for (const p of products)
+                  if (k.cart[p.id])
+                    next[p.id] = Math.min(99, (cart[p.id] || 0) + k.cart[p.id]);
+                setCart(next, "Комплект добавлен");
+              }}
+            >
+              Добавить комплект
+            </button>
+            <button
+              className="button"
+              onClick={() =>
+                setKits(
+                  kits.filter((kit) => kit !== k),
+                  "Комплект удалён",
+                )
+              }
+            >
+              Удалить комплект
+            </button>
+          </div>
+        </div>
+      ))}
+    </section>
   );
 }
