@@ -8,69 +8,11 @@
         <title>Корзина — ShopProject</title>
         <link rel="stylesheet" href="css/style.css?v=kr4">
         <link rel="stylesheet" href="css/responsive.css?v=kr4">
-        <link rel="stylesheet" href="css/shop.css?v=kr4-contacts">
-        <script src="js/theme.js?v=kr4"></script>
-        <script src="js/header.js?v=kr4" defer></script>
-        <script src="js/data.js?v=kr4-catalog9" defer></script>
-        <script src="js/account.js?v=kr4-profile" defer></script>
-        <script src="js/shop.js?v=kr4-profile" defer></script>
+        <link rel="stylesheet" href="css/shop.css?v=kr5">
+        <script defer src="js/app.js"></script>
     </head>
     <body>
-        <header class="site-header">
-            <div class="site-header__inner">
-                <div class="site-header__toolbar">
-                    <a class="site-header__logo" href="index.html" aria-label="ShopProject — главная">ShopProject</a>
-                    <div class="site-header__controls">
-                        <button class="button theme-toggle" type="button" hidden>Тёмная тема</button>
-                        <button class="button site-nav-toggle" type="button" aria-controls="site-menu" aria-expanded="false" hidden>Меню</button>
-                    </div>
-                </div>
-                <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
-                    <ul class="site-nav__list">
-                        <li class="site-nav__item">
-                            <a class="site-nav__link" href="catalog.html">Каталог</a>
-                        </li>
-                        <li class="site-nav__item">
-                            <a class="site-nav__link" href="order.html">Заявка</a>
-                        </li>
-                        <li class="site-nav__item">
-                            <a class="site-nav__link" href="#contacts">Контакты</a>
-                        </li>
-                        <li class="site-nav__item"><a class="site-nav__link" href="favorites.html">Избранное</a></li>
-                        <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="cart.html" aria-current="page">Корзина<span data-cart-count hidden></span></a></li>
-                        <li class="site-nav__item"><a class="site-nav__link" href="account.html">Аккаунт</a></li>
-                    </ul>
-                </nav>
-            </div>
-        </header>
-        <main class="site-main" id="top">
-            <nav class="breadcrumbs" aria-label="Хлебные крошки">
-                <a class="breadcrumbs__link" href="index.html">Главная</a>
-                <span class="breadcrumbs__current" aria-current="page">Корзина</span>
-            </nav>
-            <section class="section">
-                <h1>Корзина</h1>
-                <p data-shop-account-hint></p>
-                <p>Здесь можно изменить количество товаров и посмотреть общую стоимость.</p>
-                <p data-cart-empty>Корзина пуста.</p>
-                <ul class="shop-list" data-cart hidden></ul>
-                <p data-cart-total role="status" hidden></p>
-                <p>Покупка и оплата недоступны.</p>
-                <p><a class="button button--primary" data-shop-back href="catalog.html">Открыть каталог</a></p>
-                <noscript><p>Для просмотра сохранённых товаров включите JavaScript.</p></noscript>
-            </section>
-        </main>
-        <footer class="site-footer" id="contacts">
-            <div class="site-footer__inner">
-                <p><strong>ShopProject</strong> · Электроника и аксессуары</p>
-                <p>© 2026 · Чернышев Антон Дмитриевич · ЭФБО-02-25</p>
-                <address class="site-footer__contacts">
-                    <a href="https://t.me/AntonXer">Telegram <span>@AntonXer</span></a>
-                    <a href="mailto:antonmister6@gmail.com">antonmister6@gmail.com</a>
-                </address>
-            </div>
-        </footer>
-        <a class="back-top" href="#top" aria-label="Наверх">↑</a>
-        <p class="shop-status" role="status" data-shop-status></p>
+        <div id="root"></div>
+        <noscript>Для работы магазина включите JavaScript.</noscript>
     </body>
 </html>

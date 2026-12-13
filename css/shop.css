@@ -155,3 +155,27 @@
     font-style: normal;
     overflow-wrap: anywhere;
 }
+
+.sorting, .recent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.recent, .checkout {
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--color-surface-accent);
+}
+.recent h2, .checkout h2 { margin: 0; font-size: 1.15rem; }
+.checkout {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.checkout label { display: block; padding-block: 6px; }
+.checkout input { min-width: 0; max-width: 100%; }
+#top:focus { outline: none; }
+.breadcrumbs__link + .breadcrumbs__link::before { content: " / "; }
