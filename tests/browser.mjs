@@ -72,6 +72,7 @@ try {
     await go("catalog.html");
     await p.click("text=Очистить историю");
     await go("product.html?id=quiet");
+    await loc("figure img").evaluate((image) => image.decode());
     assert.ok(await loc("figure img").evaluate((i) => i.naturalWidth > 0));
     await p.click("text=Оставить заявку");
     assert.match(await loc("#selected-product").inputValue(), /Quiet/);
