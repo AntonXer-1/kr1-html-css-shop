@@ -35,23 +35,46 @@ function Actions({ p, shop }) {
       >
         {marked ? "В избранном" : "В избранное"}
       </button>
-      <button
-        className="button button--primary"
-        disabled={!p.inStock || shop.cart[p.id] >= 99}
-        onClick={() => shop.adjust(p, 1)}
-      >
-        {shop.cart[p.id]
-          ? "В корзине: " + shop.cart[p.id] + " · +"
-          : "В корзину"}
-      </button>
+      {shop.cart[p.id] ? (
+        <div
+          className="quantity"
+          role="group"
+          aria-label={"В корзине: " + p.name}
+        >
+          <button
+            type="button"
+            aria-label={"Уменьшить количество: " + p.name}
+            onClick={() => shop.adjust(p, -1)}
+          >
+            −
+          </button>
+          <span>{shop.cart[p.id]}</span>
+          <button
+            type="button"
+            aria-label={"Увеличить количество: " + p.name}
+            disabled={!p.inStock || shop.cart[p.id] >= 99}
+            onClick={() => shop.adjust(p, 1)}
+          >
+            +
+          </button>
+        </div>
+      ) : (
+        <button
+          className="button button--primary"
+          disabled={!p.inStock}
+          onClick={() => shop.adjust(p, 1)}
+        >
+          В корзину
+        </button>
+      )}
     </div>
   );
 }
-export function Cards({ items, shop, order }) {
+export function Cards({ items, shop, preview }) {
   return (
     <div className="products-grid">
       {items.map((p) => (
-        <ProductCard key={p.id} p={p} shop={shop} order={order} />
+        <ProductCard key={p.id} p={p} shop={shop} preview={preview} />
       ))}
     </div>
   );
@@ -208,7 +231,7 @@ export function Product({ p, shop }) {
   );
 }
 
-function ProductCard({ p, shop, order }) {
+function ProductCard({ p, shop, preview }) {
   return (
     <article
       data-product-id={p.id}
@@ -235,11 +258,12 @@ function ProductCard({ p, shop, order }) {
         {p.discount > 0 && <del>{formatPrice(p.price)}</del>}{" "}
         {formatPrice(calculateFinalPrice(p))}
       </p>
-      <Actions p={p} shop={shop} />
-      {order && (
-        <button className="quick" onClick={() => order(p)}>
-          Заказать
-        </button>
+      {preview ? (
+        <Link className="preview-link" to={p.href}>
+          Подробнее <span aria-hidden="true">→</span>
+        </Link>
+      ) : (
+        <Actions p={p} shop={shop} />
       )}
     </article>
   );

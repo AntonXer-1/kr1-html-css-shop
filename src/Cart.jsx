@@ -49,7 +49,6 @@ export function Cart({ products, cart, adjust, kits, setKits, setCart }) {
                   <button
                     className="button"
                     aria-label={"Уменьшить количество: " + p.name}
-                    disabled={cart[p.id] === 1}
                     onClick={() => adjust(p, -1)}
                   >
                     −
