@@ -245,10 +245,32 @@ h2 {font-size: clamp(22px, 2.2vw, 28px);}
 .product-card__badge {top:12px;right:12px;background:var(--color-bg);padding:4px 9px;pointer-events:none;}
 .product-card small,.product-card__description,del {color:var(--color-muted);font-size:14px;font-weight:400;}
 .product-card__price {margin-top:auto;padding-top:8px;font-size:21px;}
-.product-card .shop-actions {display:grid;grid-template-columns:1fr 1fr;font-size:14px;}
+.product-card .shop-actions {display:grid;grid-template-columns:minmax(118px,1fr) 1fr;font-size:14px;}
 .product-card .button {min-height:44px;padding-inline:3px;}
 .shop-actions [data-favorite] {order:1;}
-.quick {align-self:center;background:none;border:0;color:var(--color-primary);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:8px;}
+.preview-link {align-self:flex-start; padding:8px 0; text-decoration:none;}
+.preview-link:hover {text-decoration:underline;}
+.quantity {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-width:118px;
+    background:var(--color-surface-accent);
+    border-radius:var(--radius-sm);
+    font-variant-numeric:tabular-nums;
+}
+.quantity button {
+    width:44px;
+    height:44px;
+    border:0;
+    border-radius:inherit;
+    font-size:20px;
+    color:inherit;
+    background:transparent;
+    cursor:pointer;
+}
+.quantity button:hover:not(:disabled) {background:var(--color-border);}
+.quantity button:disabled {opacity:.45;cursor:default;}
 .photo {display:block;position:relative;overflow:hidden;aspect-ratio: 5/4;border-radius:12px;background:#ededeb;}
 .photo img {width:100%;height:100%;object-fit:cover;display:block;}
 .photo-link {display:block;}

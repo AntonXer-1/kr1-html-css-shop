@@ -128,9 +128,9 @@ function Header({ page, count }) {
           >
             <ul className="site-nav__list">
               {[
+                "index",
                 "catalog",
                 "order",
-                "contacts",
                 "favorites",
                 "cart",
                 "account",
@@ -142,9 +142,9 @@ function Header({ page, count }) {
                       (page === key ? " site-nav__link--active" : "")
                     }
                     aria-current={page === key ? "page" : undefined}
-                    to={key === "contacts" ? "#contacts" : "/" + key}
+                    to={key === "index" ? "/" : "/" + key}
                   >
-                    {pages[key] || "Контакты"}
+                    {key === "index" ? "Главное" : pages[key]}
                     {key === "cart" && count > 0 ? " (" + count + ")" : ""}
                   </Link>
                 </li>
@@ -167,8 +167,6 @@ function Header({ page, count }) {
 }
 
 function Home({ shop }) {
-  const [selected, setSelected] = useState(null);
-  const dialog = useRef(null);
   return (
     <>
       <Intro />
@@ -180,28 +178,10 @@ function Home({ shop }) {
         <Cards
           items={shop.products.filter((p) => p.popular)}
           shop={shop}
-          order={(p) => {
-            setSelected(p);
-            dialog.current.showModal();
-          }}
+          preview
         />
       </section>
       <Faq />
-      <dialog
-        className="order-dialog"
-        ref={dialog}
-        aria-labelledby="dialog-title"
-        onClose={() => setSelected(null)}
-      >
-        {selected && (
-          <Order
-            products={shop.products}
-            login={shop.login}
-            selected={selected}
-            close={() => dialog.current.close()}
-          />
-        )}
-      </dialog>
     </>
   );
 }

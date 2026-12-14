@@ -9,7 +9,7 @@ const empty = {
   agreement: false,
   "selected-product": "",
 };
-export function Order({ selected, close, products, login }) {
+export function Order({ selected, products, login }) {
   const key = "shopproject-draft:" + JSON.stringify([login, selected?.id]);
   const initial = { ...empty, "selected-product": selected?.name || "" };
   const [fields, setFields] = useState(() => {
@@ -83,11 +83,7 @@ export function Order({ selected, close, products, login }) {
   }
   return (
     <section className="section order-section">
-      {close ? (
-        <h2 id="dialog-title">Оформление заявки</h2>
-      ) : (
-        <h1>Оформление заявки</h1>
-      )}
+      <h1>Оформление заявки</h1>{" "}
       <form className="order-form" id="order-form" onSubmit={check} noValidate>
         <p className="order-form__note">
           Черновик хранится в этом браузере. Для отправки свяжитесь с нами через
@@ -269,11 +265,6 @@ export function Order({ selected, close, products, login }) {
         <button type="button" className="button" onClick={clear}>
           Очистить черновик
         </button>
-        {close && (
-          <button type="button" className="button" onClick={close}>
-            Закрыть
-          </button>
-        )}
       </form>
       {done && <p role="status">Заявка подготовлена. Данные не отправлены.</p>}
     </section>
