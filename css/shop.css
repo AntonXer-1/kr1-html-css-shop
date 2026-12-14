@@ -183,3 +183,122 @@
 .shop-list__item { overflow-wrap: anywhere; }
 .shop-list__item label { min-width: 0; }
 .shop-list__item input { max-width: 100%; }
+
+/* Нейтральная палитра магазина */
+:root {
+    --container-width: 1180px;
+    --color-text: #232323;
+    --color-primary: #252525;
+    --color-primary-dark: #494949;
+    --color-surface-accent: #f0f0ee;
+    --color-muted: #60605e;
+    --color-border: #dededb;
+}
+[data-theme="dark"] {
+    --color-bg: #181818;
+    --color-white: #171717;
+    --color-text: #f3f3f1;
+    --color-primary: #f4f4f2;
+    --color-primary-dark: #d3d3cf;
+    --color-muted: #c2c2bf;
+    --color-border: #494947;
+    --color-surface: #242424;
+    --color-surface-accent: #2e2e2c;
+}
+body {font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;}
+a {text-underline-offset: 4px;}
+h1,h2,h3 {line-height: 1.2; letter-spacing: -.035em;}
+h1 {font-size: clamp(29px, 3vw, 40px); margin: 0 0 18px;}
+h2 {font-size: clamp(22px, 2.2vw, 28px);}
+:target {outline: none;}
+.site-header {background: var(--color-bg);}
+.site-header__logo, .theme-toggle {display:inline-flex; align-items:center; gap:9px;}
+.site-header__logo {font-size:21px;letter-spacing:-.7px;}
+.theme-toggle {width:44px; justify-content:center; border-radius:50%;background:none;}
+.site-nav__link {font-size:15px;}
+.site-nav__link--active {text-underline-offset:6px;}
+.site-nav__list {margin:0;}
+@media(min-width:920px) {
+    .site-header__inner {display:grid; grid-template-columns: 1fr auto 1fr; align-items:center;min-height:54px;}
+    .site-header__toolbar {display:contents;}
+    .site-header__controls {grid-area:1 / 3; justify-self:end;}
+    .site-nav {grid-area:1 / 2;}
+}
+.breadcrumbs {display:flex;flex-wrap:wrap; gap:8px;font-size:14px;color:var(--color-muted);}
+.breadcrumbs .breadcrumbs__link {text-decoration:none;}
+.breadcrumbs .breadcrumbs__link:hover {text-decoration:underline;}
+.breadcrumbs .breadcrumbs__link + .breadcrumbs__link::before, .breadcrumbs__current::before {content:"›";margin-right:8px;color:var(--color-muted);}
+.hero {padding:0;display:grid;overflow:hidden;border-radius:14px;align-items:center;}
+.hero > div {padding:clamp(24px,4vw,56px);}
+.hero img {display:block;width:100%;height:100%;object-fit:cover;min-height:0;}
+.hero__title {font-size:clamp(36px,4.35vw,62px);letter-spacing:-.05em;line-height:1.04;max-width:10em;}
+.hero__description {color:var(--color-muted);font-size:clamp(16px,1.4vw,19px);max-width:34ch;margin:18px 0 26px;}
+.hero .button {padding:12px 20px;}
+.hero .button span {margin-left:18px;}
+.popular-heading {display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+.popular-heading a {font-size:14px;white-space:nowrap;}
+.products-grid {gap:20px;}
+.product-card {padding:0 0 14px; border:none;gap:6px;}
+.product-card__title {font-size:20px;margin-top:8px;}
+.product-card__title a {text-decoration:none;}
+.product-card__title a:hover {text-decoration:underline;}
+.product-card__badge {top:12px;right:12px;background:var(--color-bg);padding:4px 9px;pointer-events:none;}
+.product-card small,.product-card__description,del {color:var(--color-muted);font-size:14px;font-weight:400;}
+.product-card__price {margin-top:auto;padding-top:8px;font-size:21px;}
+.product-card .shop-actions {display:grid;grid-template-columns:1fr 1fr;font-size:14px;}
+.product-card .button {min-height:44px;padding-inline:3px;}
+.shop-actions [data-favorite] {order:1;}
+.quick {align-self:center;background:none;border:0;color:var(--color-primary);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:8px;}
+.photo {display:block;position:relative;overflow:hidden;aspect-ratio: 5/4;border-radius:12px;background:#ededeb;}
+.photo img {width:100%;height:100%;object-fit:cover;display:block;}
+.photo-link {display:block;}
+.product-details {display:grid; gap:28px;align-items:start;}
+.product-details__price {font-size:24px;}
+.product-details__title {font-size:21px;}
+.product-details__figure {margin:24px auto;}
+.cart-photo {display:block;float:left;width:110px;margin-right:18px;}
+.cart-item__controls {margin-top:12px;}
+.filter-wrap {grid-area:filters;min-width:0;}
+.filter-toggle {display:none;}
+.sorting label {display:flex;gap:8px;align-items:center;font-size:14px;}
+.sorting select {margin:0;width:auto;}
+.sorting p {margin:0;}
+.site-footer {margin-top:24px;padding-block:40px 30px;}
+.site-footer__inner {display:grid;gap:28px;font-size:15px;}
+.site-footer :is(nav,address) {display:grid;align-content:start;gap:9px;font-style:normal;}
+.site-footer strong {margin-bottom:5px;}
+.site-footer a {text-decoration:none;}
+.site-footer a:hover {text-decoration:underline;}
+.site-footer small {grid-column:1/-1;border-top:1px solid var(--color-border);padding-top:18px;}
+.site-footer small,.site-footer p {color:var(--color-muted);}
+.back-top {border-radius:50%;text-decoration:none;text-align:center;width:44px;height:44px;}
+@media(min-width:760px){
+    .hero {grid-template-columns: 45% 55%;margin-bottom:40px;}
+    .product-details {grid-template-columns: 44% 1fr;gap:4%;}
+    .site-footer__inner {grid-template-columns:1.4fr 1fr 1fr auto;}
+}
+@media(max-width:1023px) {
+    .filter-toggle {display:block;width:100%;}
+    .filter-toggle[aria-expanded=false] + .catalog-filters {display:none;}
+}
+@media(max-width:759px) {
+    .hero img {aspect-ratio: 2/1;height:auto;object-position:center 65%;}
+    .site-footer__inner {grid-template-columns:1fr 1fr; gap:20px 12px;}
+    .site-footer__inner > :is(div,address) {grid-column:1/-1;}
+    .site-footer p {margin:8px 0;}
+    .cart-photo {width:74px;}
+    .cart-item__controls {clear:both;}
+    .popular-heading {flex-wrap:wrap; margin-bottom:16px;}
+    .popular-heading h2 {margin:0;}
+}
+
+.detail-links {display:flex;flex-wrap:wrap;gap:16px;}
+.product-details .photo {aspect-ratio:1;}
+.cart-photo .photo {aspect-ratio:1;}
+.product-card__badge {left:12px;right:auto;}
+.sorting label {flex-wrap:wrap;}
+.site-footer address {overflow-wrap:anywhere;}
+@media (max-width:380px) {
+    .site-header__logo {font-size:18px;gap:5px;}
+    .site-header__logo svg {width:24px;}
+}

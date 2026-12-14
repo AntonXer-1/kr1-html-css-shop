@@ -1,90 +1,122 @@
 import { Link } from "react-router-dom";
+export function Brand() {
+  return (
+    <Link className="site-header__logo" to="/">
+      <svg
+        width="30"
+        height="30"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        aria-hidden="true"
+      >
+        <path d="M3 9 16 2l13 7-13 7zM3 9v14l13 7 13-7V9M16 16v14M10 5l13 7v7" />
+      </svg>
+      ShopProject
+    </Link>
+  );
+}
 export function Intro() {
   return (
-    <>
-      <section className="hero">
-        <h1 className="hero__title">Электроника и аксессуары</h1>
+    <section className="hero">
+      <div>
+        <h1 className="hero__title">Всё для рабочего стола</h1>
         <p className="hero__description">
-          Клавиатуры, мыши и аксессуары для работы за компьютером.
+          Клавиатуры, мыши и наушники для работы дома и в офисе.
         </p>
         <Link className="button button--primary" to="/catalog">
-          Открыть каталог
+          Открыть каталог <span aria-hidden="true">→</span>
         </Link>
-      </section>
-      <section className="section" id="advantages">
-        <h2 className="section__title">Преимущества магазина</h2>
-        <ul>
-          <li>Понятные описания товаров</li>
-          <li>Таблица характеристик</li>
-          <li>Удобная навигация</li>
-        </ul>
-      </section>
-    </>
+      </div>
+      <img
+        src={import.meta.env.BASE_URL + "images/work.jpg"}
+        alt="Деревянный стол с ноутбуком, лампой и клавиатурой"
+        width="1536"
+        height="1024"
+      />
+    </section>
   );
 }
 export function Faq() {
   return (
-    <>
-      <section className="section faq" id="faq" aria-labelledby="faq-title">
-        <h2 className="section__title" id="faq-title">
-          Частые вопросы
-        </h2>
-        <details className="faq__item">
-          <summary className="faq__question">
-            Можно ли купить товары на этом сайте?
-          </summary>
-          <p className="faq__answer">
-            Оплата через сайт недоступна. В корзине можно собрать список товаров
-            и посмотреть общую стоимость.
-          </p>
-        </details>
-        <details className="faq__item">
-          <summary className="faq__question">Куда отправляется заявка?</summary>
-          <p className="faq__answer">
-            Никуда. Форма проверяет заполнение полей в браузере, но не
-            отправляет и не сохраняет данные на сервере.
-          </p>
-        </details>
-        <details className="faq__item">
-          <summary className="faq__question">
-            Где подобрать комплект для рабочего места?
-          </summary>
-          <p className="faq__answer">
-            Откройте{" "}
-            <Link to="/catalog#comparison">
-              сравнение комплектов в каталоге
-            </Link>
-            . Кнопка «Подробнее» у каждой карточки ведёт к её описанию.
-          </p>
-        </details>
-      </section>
-      <aside className="aside-info">
-        <h2 className="aside-info__title">Помощь с выбором</h2>
-        <p>Посмотрите готовые сочетания товаров и их общую стоимость.</p>
-        <Link to="/catalog#comparison">Сравнение комплектов</Link> ·{" "}
-        <a href="#popular">Популярные товары</a>
-      </aside>
-    </>
+    <section className="section faq" id="faq">
+      <h2>Частые вопросы</h2>
+      <details className="faq__item">
+        <summary className="faq__question">
+          Что выбрать для видеозвонков?
+        </summary>
+        <p>
+          Для индивидуальных звонков подойдут наушники Focus со съёмным
+          микрофоном. Если предпочитаете настольный микрофон, у Voice есть
+          кнопка отключения звука. Для видео можно добавить камеру View.
+        </p>
+      </details>
+      <details className="faq__item">
+        <summary className="faq__question">
+          Как собрать и сохранить комплект?
+        </summary>
+        <p>
+          Добавьте товары в корзину, выберите количество и введите название в
+          разделе «Мои комплекты». Сохранённые наборы доступны в этом браузере.
+          Для начала можно{" "}
+          <Link to="/catalog#comparison">сравнить три готовых комплекта</Link>.
+        </p>
+      </details>
+      <details className="faq__item">
+        <summary className="faq__question">
+          Как рассчитывается доставка?
+        </summary>
+        <p>
+          Самовывоз бесплатный. Курьерская доставка стоит 350 ₽, а при сумме от
+          5 000 ₽ после скидок — бесплатно.
+        </p>
+      </details>
+      <details className="faq__item">
+        <summary className="faq__question">
+          Как уточнить наличие и условия заказа?
+        </summary>
+        <p>
+          Напишите нам в <a href="https://t.me/AntonXer">Telegram</a> или по{" "}
+          <a href="mailto:antonmister6@gmail.com">почте</a>. Укажите название
+          товара и количество. Онлайн-оплата недоступна.
+        </p>
+      </details>
+    </section>
   );
 }
 export function Footer() {
   return (
-    <>
-      <footer className="site-footer" id="contacts">
-        <div className="site-footer__inner">
+    <footer className="site-footer" id="contacts">
+      <div className="site-footer__inner">
+        <div>
+          <Brand />
           <p>
-            <strong>ShopProject</strong> · Электроника и аксессуары
+            Электроника и аксессуары
+            <br />
+            для рабочего места
           </p>
-          <p>© 2026 · Чернышев Антон Дмитриевич · ЭФБО-02-25</p>
-          <address className="site-footer__contacts">
-            <a href="https://t.me/AntonXer">
-              Telegram <span>@AntonXer</span>
-            </a>
-            <a href="mailto:antonmister6@gmail.com">antonmister6@gmail.com</a>
-          </address>
         </div>
-      </footer>
-    </>
+        <nav aria-label="Разделы магазина">
+          <strong>Магазин</strong>
+          <Link to="/catalog">Каталог</Link>
+          <Link to="/catalog#comparison">Сравнить комплекты</Link>
+          <Link to="/#faq">Частые вопросы</Link>
+        </nav>
+        <nav aria-label="Покупателю">
+          <strong>Покупателю</strong>
+          <Link to="/account">Аккаунт</Link>
+          <Link to="/favorites">Избранное</Link>
+          <Link to="/cart">Корзина</Link>
+        </nav>
+        <address>
+          <strong>Контакты</strong>
+          <a href="https://t.me/AntonXer">Telegram · @AntonXer</a>
+          <a href="mailto:antonmister6@gmail.com">antonmister6@gmail.com</a>
+        </address>
+        <small>© 2026 ShopProject · Все права защищены</small>
+      </div>
+    </footer>
   );
 }
 export function Bundles() {

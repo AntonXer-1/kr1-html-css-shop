@@ -51,6 +51,7 @@ try {
     await p.waitForSelector("dialog[open]");
     await p.keyboard.press("Escape");
     await menu("catalog");
+    if (width < 1024) await p.click(".filter-toggle");
     await p.waitForSelector("#catalog-search");
     assert.equal(await loc("article").count(), 9);
     await p.fill("#catalog-search", "мышь");
@@ -118,6 +119,7 @@ try {
     await p.waitForSelector("text=Повторить загрузку");
     await p.unroute("**/products.json");
     await p.click("text=Повторить загрузку");
+    if (width < 1024) await p.click(".filter-toggle");
     await p.waitForSelector("#catalog-category");
     await p.selectOption("#catalog-category", "Аудио");
     assert.equal(await loc("article").count(), 2);

@@ -11,6 +11,17 @@ import { selectProducts } from "./store";
 import { Filters } from "./Filters";
 import { Bundles, Keyboard } from "./Sections";
 
+export function Photo({ p }) {
+  return (
+    <span className="photo">
+      <img
+        alt={p.name}
+        src={import.meta.env.BASE_URL + "images/" + p.id + ".jpg"}
+        loading="lazy"
+      />
+    </span>
+  );
+}
 function Actions({ p, shop }) {
   const marked = shop.favorites.includes(p.id);
   return (
@@ -25,11 +36,13 @@ function Actions({ p, shop }) {
         {marked ? "В избранном" : "В избранное"}
       </button>
       <button
-        className="button"
+        className="button button--primary"
         disabled={!p.inStock || shop.cart[p.id] >= 99}
         onClick={() => shop.adjust(p, 1)}
       >
-        В корзину
+        {shop.cart[p.id]
+          ? "В корзине: " + shop.cart[p.id] + " · +"
+          : "В корзину"}
       </button>
     </div>
   );
@@ -44,6 +57,7 @@ export function Cards({ items, shop, order }) {
   );
 }
 export function Catalog({ shop, recent, clear }) {
+  const [show, setShow] = useState(false);
   const [filters, setFilters] = useState({});
   const [sort, setSort] = useState("");
   const products = shop.products;
@@ -82,14 +96,23 @@ export function Catalog({ shop, recent, clear }) {
         </section>
       )}
       <div className="catalog-layout">
-        <Filters
-          categories={[...new Set(products.map((p) => p.category))]}
-          apply={apply}
-          reset={() => {
-            setFilters({});
-            setSort("");
-          }}
-        />
+        <div className="filter-wrap">
+          <button
+            className="button filter-toggle"
+            aria-expanded={show}
+            onClick={() => setShow(!show)}
+          >
+            {show ? "Скрыть фильтры" : "Поиск и фильтры"}
+          </button>
+          <Filters
+            categories={[...new Set(products.map((p) => p.category))]}
+            apply={apply}
+            reset={() => {
+              setFilters({});
+              setSort("");
+            }}
+          />
+        </div>
         <section className="catalog-products" aria-label="Товары каталога">
           <div className="sorting">
             <p role="status">Найдено товаров: {items.length}</p>
@@ -130,27 +153,29 @@ export function Product({ p, shop }) {
   return (
     <>
       <section className="section product-details">
-        <h1>{p.name}</h1>
-        <p>
-          {p.category} · {getProductStatus(p)}
-        </p>
-        {p.id === "quiet" && <Keyboard />}
-        <p>{d.description}</p>
-        <p>{d.overview}</p>
-        <p className="product-details__price">
-          Цена: {formatPrice(calculateFinalPrice(p))}
-        </p>
-        <h2 className="product-details__title">Для каких задач подходит</h2>
-        <ul>
-          {d.uses.map((text) => (
-            <li key={text}>{text}</li>
-          ))}
-        </ul>
-        <Link className="button button--primary" to={"/order?id=" + p.id}>
-          Оставить заявку
-        </Link>{" "}
-        <a href="#specifications">Характеристики</a>
-        <Actions shop={shop} p={p} />
+        <Photo p={p} />
+        <div>
+          <h1>{p.name}</h1>
+          <p>
+            {p.category} · {getProductStatus(p)}
+          </p>
+          <p>{d.description}</p>
+          <p>{d.overview}</p>
+          <p className="product-details__price">
+            Цена: {formatPrice(calculateFinalPrice(p))}
+          </p>
+          <h2 className="product-details__title">Для каких задач подходит</h2>
+          <ul>
+            {d.uses.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+          <Actions shop={shop} p={p} />
+          <p className="detail-links">
+            <Link to={"/order?id=" + p.id}>Оставить заявку</Link>{" "}
+            <a href="#specifications">Характеристики</a>
+          </p>
+        </div>
       </section>
       <section className="section" id="specifications">
         <h2>Характеристики товара</h2>
@@ -177,6 +202,7 @@ export function Product({ p, shop }) {
             ))}
           </tbody>
         </table>
+        {p.id === "quiet" && <Keyboard />}
       </section>
     </>
   );
@@ -190,10 +216,17 @@ function ProductCard({ p, shop, order }) {
         "product-card" + (p.id === "quiet" ? " product-card--featured" : "")
       }
     >
+      <Link to={p.href} className="photo-link">
+        <Photo p={p} />
+      </Link>
       {p.id === "quiet" && (
         <span className="product-card__badge">Популярный</span>
       )}
-      <h3 className="product-card__title">{p.name}</h3>
+      <h3 className="product-card__title">
+        <Link className="product-card__link" to={p.href}>
+          {p.name}
+        </Link>
+      </h3>
       <p className="product-card__description">{p.description}</p>
       <small>
         {p.category} · {getProductStatus(p)}
@@ -202,21 +235,12 @@ function ProductCard({ p, shop, order }) {
         {p.discount > 0 && <del>{formatPrice(p.price)}</del>}{" "}
         {formatPrice(calculateFinalPrice(p))}
       </p>
-      <div className="product-card__actions">
-        <Link className="product-card__link" to={p.href}>
-          Подробнее
-        </Link>
-        {order ? (
-          <button className="button button--primary" onClick={() => order(p)}>
-            Заказать
-          </button>
-        ) : (
-          <Link className="button button--primary" to={"/order?id=" + p.id}>
-            Заявка
-          </Link>
-        )}
-      </div>
       <Actions p={p} shop={shop} />
+      {order && (
+        <button className="quick" onClick={() => order(p)}>
+          Заказать
+        </button>
+      )}
     </article>
   );
 }
