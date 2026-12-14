@@ -1,3 +1,4 @@
+import { Photo } from "./Products";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { calculateFinalPrice, formatPrice } from "./data";
@@ -34,6 +35,9 @@ export function Cart({ products, cart, adjust, kits, setKits, setCart }) {
           <ul className="shop-list">
             {items.map((p) => (
               <li className="shop-list__item" key={p.id}>
+                <Link to={p.href} className="cart-photo">
+                  <Photo p={p} />
+                </Link>
                 <h2>
                   <Link to={p.href}>{p.name}</Link>
                 </h2>

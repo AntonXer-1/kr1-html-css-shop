@@ -14,7 +14,7 @@ import { Account } from "./Account.jsx";
 import { Order } from "./Order";
 import { Cart } from "./Cart";
 import { Cards, Catalog, Product } from "./Products";
-import { Intro, Faq, Footer } from "./Sections";
+import { Intro, Faq, Footer, Brand } from "./Sections";
 
 const pages = {
   index: "Главная",
@@ -79,18 +79,35 @@ function Header({ page, count }) {
       >
         <div className="site-header__inner">
           <div className="site-header__toolbar">
-            <Link className="site-header__logo" to="/">
-              ShopProject
-            </Link>
+            <Brand />
             <div className="site-header__controls">
               <button
                 className="button theme-toggle"
+                aria-label={dark ? "Светлая тема" : "Тёмная тема"}
+                title={dark ? "Светлая тема" : "Тёмная тема"}
                 onClick={() => {
                   document.documentElement.classList.add("theme-transition");
                   setDark(!dark);
                 }}
               >
-                {dark ? "Светлая тема" : "Тёмная тема"}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="21"
+                  height="21"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                >
+                  {dark ? (
+                    <>
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3" />
+                    </>
+                  ) : (
+                    <path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z" />
+                  )}
+                </svg>
               </button>
               <button
                 ref={button}
@@ -156,7 +173,10 @@ function Home({ shop }) {
     <>
       <Intro />
       <section className="section" id="popular">
-        <h2 className="section__title">Популярные товары</h2>
+        <div className="popular-heading">
+          <h2 className="section__title">Популярные товары</h2>
+          <Link to="/catalog">Все товары →</Link>
+        </div>
         <Cards
           items={shop.products.filter((p) => p.popular)}
           shop={shop}
@@ -276,7 +296,7 @@ function Shop({ login, change }) {
                 <Link className="breadcrumbs__link" to="/catalog">
                   Каталог
                 </Link>
-                <span className="breadcrumbs__current">
+                <span className="breadcrumbs__current" aria-current="page">
                   {products?.find(
                     (p) =>
                       String(p.number) === url.pathname.split("/")[2] ||
@@ -285,7 +305,7 @@ function Shop({ login, change }) {
                 </span>
               </>
             ) : (
-              <span className="breadcrumbs__current">
+              <span className="breadcrumbs__current" aria-current="page">
                 {pages[page] || "404"}
               </span>
             )}

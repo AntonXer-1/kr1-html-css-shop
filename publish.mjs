@@ -17,7 +17,7 @@ for (const page of [
     page + ".html",
     readFileSync(page + ".html", "utf8").replace(
       /js\/app.js[^"]*/,
-      "js/app.js?v=kr5-vite",
+      "js/app.js?v=kr5-gray",
     ),
   );
 }

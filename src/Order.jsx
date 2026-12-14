@@ -90,8 +90,8 @@ export function Order({ selected, close, products, login }) {
       )}
       <form className="order-form" id="order-form" onSubmit={check} noValidate>
         <p className="order-form__note">
-          Форма проверяет поля в браузере. Черновик сохраняется в этом браузере.
-          Отправка недоступна. Поля со * обязательны.
+          Черновик хранится в этом браузере. Для отправки свяжитесь с нами через
+          контакты внизу страницы. Поля со * обязательны.
         </p>
         <div className="order-form__field">
           <label className="order-form__label" htmlFor="selected-product">
